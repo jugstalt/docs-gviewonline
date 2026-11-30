@@ -68,6 +68,10 @@ interface the page shows:
 - under **More requests** further urls, e.g. other versions or the variant with Basic
   Authentication under ``/ogc``.
 
+For WMS the recommended url is the Esri compatible GeoServices address
+``https://{server}/geoservices/rest/services/{folder}/{service}/MapServer/WMSServer`` (WMS 1.1.1 and 1.3.0,
+also with a token); ``/ogc/{folder@service}`` is the variant with Basic Authentication.
+
 Clicking a url opens the request in the browser, e.g. the *capabilities request* for WMS:
 
 .. image:: img/browse4.png

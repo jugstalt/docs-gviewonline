@@ -113,7 +113,11 @@ A query can also be sent as GET request, e.g.:
 - **outCRS**: ``EPSG:4326`` or ``4326``
 - **orderBy**: e.g. ``NAME,EW DESC``
 - **objectIds**: object ids, comma separated
-- **where**: SQL expression (like **whereClause**)
+- **where**: SQL expression (like **whereClause**), values also as placeholders ``@name``
+- **parameters**: the values of the placeholders of **where** as a JSON object (like **parameters** with POST), e.g.
+  ``where=NAME=@name&parameters={"name":"Wien"}``. The values are written as SQL literals; without **where** or
+  if it is no JSON object, the service answers 400. **where** and **filter** are two different filters (SQL and
+  CQL2), both must apply.
 - **filter**, **filter-lang**: CQL2 filter, ``cql2-text`` (default) or ``cql2-json``
 - **bbox**, **bbox-crs**, **spatialOperator**: spatial filter ``minx,miny,maxx,maxy``
 - **limit**, **offset**: paging

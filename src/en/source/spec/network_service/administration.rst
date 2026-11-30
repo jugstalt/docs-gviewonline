@@ -51,7 +51,8 @@ Supply sources, customers, rules and tiers do not depend on the data. To change 
 - **Command line:** ``gView.Cmd --command Network -u refresh-metadata -mxl map.mxl`` (or ``-config net.json``, optionally ``-output <network directory>``).
 
 Only ``supplySources``, ``customers``, ``rules`` and ``tiers`` in ``network.json`` are rewritten (tiers and patterns are
-checked against the types of the built network). ``separateTiers`` and ``connectRules`` apply at build: build the network
+checked against the types of the built network). Faulty rules (unknown types in their patterns, unknown tiers) do not
+stop the refresh: as on build they are reported as warnings and written anyway; *validate* fails until they are fixed. ``separateTiers`` and ``connectRules`` apply at build: build the network
 again after changing them. The server opens the network again when ``network.json`` changes.
 
 .. _network-service-tiers:

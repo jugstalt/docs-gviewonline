@@ -71,6 +71,10 @@ Unter **Connect** stehen die Schnittstellen des Dienstes, gruppiert nach **OGC S
 - unter **More requests** weitere Urls, z. B. andere Versionen oder die Variante mit
   Basic Authentication unter ``/ogc``.
 
+Für WMS ist die empfohlene Url die Esri-konforme GeoServices-Adresse
+``https://{server}/geoservices/rest/services/{folder}/{service}/MapServer/WMSServer`` (WMS 1.1.1 und 1.3.0,
+auch mit Token); ``/ogc/{folder@service}`` ist die Variante mit Basic Authentication.
+
 Klickt man auf eine Url, öffnet der Browser den Request, z. B. den *Capabilities Request* für
 WMS:
 

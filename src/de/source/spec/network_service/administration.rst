@@ -51,7 +51,9 @@ Versorgungsquellen, Kunden, Regeln und Ebenen hängen nicht von den Daten ab. Um
 - **Kommandozeile:** ``gView.Cmd --command Network -u refresh-metadata -mxl map.mxl`` (oder ``-config net.json``, optional ``-output <Netzwerkverzeichnis>``).
 
 Es werden nur ``supplySources``, ``customers``, ``rules`` und ``tiers`` in ``network.json`` neu geschrieben (die Ebenen und
-Muster werden gegen die Typen des gebauten Netzwerks geprüft). ``separateTiers`` und ``connectRules`` wirken beim Aufbau:
+Muster werden gegen die Typen des gebauten Netzwerks geprüft). Fehlerhafte Regeln (unbekannte Typen in den Mustern,
+unbekannte Ebenen) halten das Aktualisieren nicht auf, sie werden wie beim Aufbau als Warnungen gemeldet und mitgeschrieben;
+*Validate* schlägt fehl, bis sie behoben sind. ``separateTiers`` und ``connectRules`` wirken beim Aufbau:
 nach einer Änderung muss das Netzwerk neu gebaut werden. Der Server öffnet das Netzwerk neu, sobald sich ``network.json`` ändert.
 
 .. _network-service-tiers:
