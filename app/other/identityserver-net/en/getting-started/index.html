@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Getting Started &#8212; IdentityserverNET 7.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=efe5be6f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -102,7 +102,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,14 +110,14 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started</a><ul>
@@ -128,6 +128,7 @@
 <li class="toctree-l2"><a class="reference internal" href="installation-kubernetes.html">Installation with Kubernetes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation-aspire.html">Installation with Aspire</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html">Upgrading to the v7 security release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin-server.html">Server Administration</a></li>
 </ul>
@@ -161,6 +162,7 @@
 <li class="toctree-l1"><a class="reference internal" href="installation-linux.html">Installation on Linux</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation-docker.html">Installation with Docker</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="installation-docker.html#building-custom-images">Building Custom Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation-docker.html#building-the-images-from-source">Building the Images from Source</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="installation-docker-compose.html">Installation with Docker Compose</a><ul>
@@ -216,7 +218,17 @@
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#section-stores">Section <code class="docutils literal notranslate"><span class="pre">Stores</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#section-endpoints">Section <code class="docutils literal notranslate"><span class="pre">Endpoints</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#section-ratelimiting">Section <code class="docutils literal notranslate"><span class="pre">RateLimiting</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="configuration.html#section-configure">Section <code class="docutils literal notranslate"><span class="pre">Configure</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#section-signing">Section <code class="docutils literal notranslate"><span class="pre">Signing</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#section-migrations-seeding">Section <code class="docutils literal notranslate"><span class="pre">Migrations</span></code> (seeding)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id1">Section <code class="docutils literal notranslate"><span class="pre">Security</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#reverse-proxy-forwarded-headers-and-host-filtering">Reverse proxy, forwarded headers and host filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="upgrade-security-release.html">Upgrading to the v7 security release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html#security-mode">Security mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html#recommended-steps-after-the-update">Recommended steps after the update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html#behaviour-changes-in-every-mode">Behaviour changes in every mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a><ul>
@@ -263,7 +275,7 @@
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

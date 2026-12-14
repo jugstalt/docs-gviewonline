@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 
-<html lang="de" data-content_root="../">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation &#8212; Identityserver.Nova 5.0.0 Dokumentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
-    <script src="../_static/documentation_options.js?v=b30b1da8"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/translations.js?v=70a09b52"></script>
+    <title>Security Headers and Content Security Policy &#8212; IdentityserverNET 7.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
+    <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
-    <link rel="index" title="Stichwortverzeichnis" href="../genindex.html" />
-    <link rel="search" title="Suche" href="../search.html" />
-    <link rel="next" title="Konfiguration" href="configuration.html" />
-    <link rel="prev" title="Erste Schritte" href="index.html" /> 
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Additional Topics" href="../etc/index.html" />
+    <link rel="prev" title="Signing Certificates" href="signing-certificates.html" /> 
   </head><body data-dark_mode_code_blocks="true">
 
 <div id="top_nav">
@@ -31,7 +30,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">Identityserver.Nova 5.0.0 Dokumentation</a></h1>
+        <h1><a href="../index.html" title="Go to homepage">IdentityserverNET 7.0.0 documentation</a></h1>
 
         <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
     <template v-if="mode == 'light'">
@@ -103,34 +102,34 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Schnellsuche</h3>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
       <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Los" />
+      <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Erste Schritte</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configuration.html">Konfiguration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Als Administrator anmelden</a></li>
-<li class="toctree-l2"><a class="reference internal" href="admin-server.html">Administration des Servers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Managing Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">How IdentityServerNET Works</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="signing-certificates.html">Signing Certificates</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Security Headers and Content Security Policy</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Clients verwalten</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Weitere Admin Werkzeuge</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Weitere Themen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
 </ul>
 
         </div>
@@ -142,9 +141,68 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="installation">
-<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
-<p>comming soon…</p>
+  <section id="security-headers-and-content-security-policy">
+<h1>Security Headers and Content Security Policy<a class="headerlink" href="#security-headers-and-content-security-policy" title="Link to this heading">¶</a></h1>
+<p>Every page of <em>IdentityServerNET</em> (login, account management, admin area) is delivered with these
+headers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Content-Security-Policy</span></code> (see below)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X-Content-Type-Options:</span> <span class="pre">nosniff</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X-Frame-Options:</span> <span class="pre">SAMEORIGIN</span></code> and <code class="docutils literal notranslate"><span class="pre">frame-ancestors</span> <span class="pre">'none'</span></code> - pages cannot be embedded in frames</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Referrer-Policy</span></code></p></li>
+</ul>
+<section id="content-security-policy">
+<h2>Content Security Policy<a class="headerlink" href="#content-security-policy" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; sandbox allow-forms allow-same-origin allow-scripts; base-uri 'self';
+</pre></div>
+</div>
+<p>The most important rule is <code class="docutils literal notranslate"><span class="pre">script-src</span> <span class="pre">'self'</span></code>: the browser only executes JavaScript that is loaded
+as a <strong>file from the IdentityServerNET server itself</strong>. Inline JavaScript is blocked. Even if an
+attacker manages to inject HTML into a page, the browser will not run injected script code.</p>
+<p>Styles are less restricted (<code class="docutils literal notranslate"><span class="pre">style-src</span> <span class="pre">'self'</span> <span class="pre">'unsafe-inline'</span></code>): <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> blocks and <code class="docutils literal notranslate"><span class="pre">style</span></code>
+attributes keep working.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Breaking change (v7):</strong> Up to v7 the policy contained <code class="docutils literal notranslate"><span class="pre">script-src</span> <span class="pre">'self'</span> <span class="pre">'unsafe-inline'</span></code>.
+Custom views, layouts or extensions (e.g. in a custom <code class="docutils literal notranslate"><span class="pre">AssemblyName</span></code> extension or in
+overridden Razor views) that use inline JavaScript <strong>no longer work</strong>. The browser blocks them
+and reports a CSP violation in the developer console.</p>
+<p>If such views cannot be changed right away, <code class="docutils literal notranslate"><span class="pre">IdentityServer:Security:AllowInlineScripts:</span> <span class="pre">true</span></code>
+adds <code class="docutils literal notranslate"><span class="pre">'unsafe-inline'</span></code> to <code class="docutils literal notranslate"><span class="pre">script-src</span></code> again. This weakens the protection against injected
+script and is reported on the admin page <em>Security Check</em> - move the code into <code class="docutils literal notranslate"><span class="pre">.js</span></code> files and
+remove the setting as soon as possible.</p>
+</div>
+</section>
+<section id="what-is-blocked">
+<h2>What is blocked<a class="headerlink" href="#what-is-blocked" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> blocks with code inside the page</p></li>
+<li><p>Event handler attributes such as <code class="docutils literal notranslate"><span class="pre">onclick=&quot;...&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">onchange=&quot;...&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">onsubmit=&quot;...&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">javascript:</span></code> URLs, e.g. <code class="docutils literal notranslate"><span class="pre">&lt;a</span> <span class="pre">href=&quot;javascript:...&quot;&gt;</span></code></p></li>
+<li><p>Scripts from other hosts (CDNs), including ASP.NET <code class="docutils literal notranslate"><span class="pre">asp-fallback-*</span></code> tag helpers, which generate
+inline script</p></li>
+</ul>
+</section>
+<section id="how-to-write-javascript-for-custom-views">
+<h2>How to write JavaScript for custom views<a class="headerlink" href="#how-to-write-javascript-for-custom-views" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Put the code into a <code class="docutils literal notranslate"><span class="pre">.js</span></code> file under <code class="docutils literal notranslate"><span class="pre">wwwroot</span></code> and include it with
+<code class="docutils literal notranslate"><span class="pre">&lt;script</span> <span class="pre">src=&quot;~/js/my-script.js&quot;&gt;&lt;/script&gt;</span></code>. Serve third-party libraries locally, not from a CDN.</p></li>
+<li><p>Register event handlers in that file (<code class="docutils literal notranslate"><span class="pre">addEventListener</span></code> or jQuery <code class="docutils literal notranslate"><span class="pre">$(document).on(...)</span></code>)
+instead of <code class="docutils literal notranslate"><span class="pre">on...</span></code> attributes.</p></li>
+<li><p>Pass data from the server to the script via <code class="docutils literal notranslate"><span class="pre">data-*</span></code> attributes, e.g.
+<code class="docutils literal notranslate"><span class="pre">&lt;div</span> <span class="pre">id=&quot;chart&quot;</span> <span class="pre">data-url=&quot;&#64;Model.Url&quot;&gt;&lt;/div&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">element.dataset.url</span></code> in the script.
+Razor encodes attribute values, so no extra escaping is needed.</p></li>
+</ul>
+<p>The shared script <code class="docutils literal notranslate"><span class="pre">~/js/is-net-ui.js</span></code> (included by the standard layouts) already offers some helpers
+that replace typical inline handlers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data-confirm=&quot;Really</span> <span class="pre">delete?&quot;</span></code> on a link or button shows a confirmation dialog first.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data-post-link</span></code> on a link sends it as a <code class="docutils literal notranslate"><span class="pre">POST</span></code> with the page’s antiforgery token (the page
+must contain <code class="docutils literal notranslate"><span class="pre">&#64;Html.AntiForgeryToken()</span></code>). State-changing actions must never be plain <code class="docutils literal notranslate"><span class="pre">GET</span></code> links.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">aria-disabled=&quot;true&quot;</span></code> on a link disables it.</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -153,6 +211,25 @@
         </div>
       </div>
     
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">&lt;</span><span>Page contents</span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">&gt;</span><span>Page contents:</span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Security Headers and Content Security Policy</a><ul>
+<li><a class="reference internal" href="#content-security-policy">Content Security Policy</a></li>
+<li><a class="reference internal" href="#what-is-blocked">What is blocked</a></li>
+<li><a class="reference internal" href="#how-to-write-javascript-for-custom-views">How to write JavaScript for custom views</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
 
       <div class="clearer"></div>
     </div>
@@ -160,14 +237,14 @@
         <div class="button_nav">
             <div class="left">
                 
-                <a href="index.html">
-                    <span class="icon">&lt;</span><span>Erste Schritte</span></a>
+                <a href="signing-certificates.html">
+                    <span class="icon">&lt;</span><span>Signing Certificates</span></a>
                 
             </div>
 
             <div class="right">
                 
-                    <a href="configuration.html"><span>Konfiguration</span><span class="icon">&gt;</span></a>
+                    <a href="../etc/index.html"><span>Additional Topics</span><span class="icon">&gt;</span></a>
                 
             </div>
         </div>
@@ -175,8 +252,8 @@
 
 
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2024, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    &#169; Copyright 2026, Jürgen Gstaltmaier.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

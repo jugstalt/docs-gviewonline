@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Installation with Docker &#8212; IdentityserverNET 7.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=efe5be6f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -102,7 +102,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,14 +110,14 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
@@ -128,12 +128,15 @@
 <li class="toctree-l2"><a class="reference internal" href="installation-kubernetes.html">Installation with Kubernetes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation-aspire.html">Installation with Aspire</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html">Upgrading to the v7 security release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin-server.html">Server Administration</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Managing Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">How IdentityServerNET Works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
 </ul>
 
@@ -148,26 +151,27 @@
             
   <section id="installation-with-docker">
 <h1>Installation with Docker<a class="headerlink" href="#installation-with-docker" title="Link to this heading">¶</a></h1>
-<p>The following images are available on <em>Docker Hub</em>:</p>
+<p>The following images are available on the <em>GitHub Container Registry</em> (<code class="docutils literal notranslate"><span class="pre">ghcr.io</span></code>).
+Tags: <code class="docutils literal notranslate"><span class="pre">{version}</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">7.26.5002</span></code>), <code class="docutils literal notranslate"><span class="pre">{major.minor}</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">7.26</span></code>) and <code class="docutils literal notranslate"><span class="pre">latest</span></code>.</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">gstalt/identityserver-net-base:{tag}</span></code>:</p>
-<p>A base image that includes all necessary assemblies. This can be used
-to create custom images with specific configurations or plugins.</p>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">gstalt/identityserver-net:{tag}</span></code>:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/jugstalt/identityserver-net:{tag}</span></code>:</p>
 <p>IdentityServer in a <em>default</em> configuration. The application is started
-on port 8080 within the container.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>--name<span class="w"> </span>is-net<span class="w"> </span>identityserver-net:5.24.3601
+on port 8080 within the container. The image is based on the <em>chiseled</em> ASP.NET Core
+image (no shell, runs as non-root user <code class="docutils literal notranslate"><span class="pre">app</span></code>).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>--name<span class="w"> </span>is-net<span class="w"> </span>ghcr.io/jugstalt/identityserver-net:latest
 </pre></div>
 </div>
 <p>The application will be accessible at <a class="reference external" href="http://localhost:8080">http://localhost:8080</a></p>
+<p>For a complete setup (volume, signing certificate password, settings) see
+<a class="reference internal" href="installation-docker-compose.html"><span class="doc">Installation with Docker Compose</span></a>.</p>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">gstalt/identityserver-net-dev:{tag}</span></code>:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/jugstalt/identityserver-net-dev:{tag}</span></code>:</p>
 <p>An image designed as a local IdentityServer for application development.
 Since HTTPS is required for application login, <em>IdentityServerNET</em> is started
 in this container on port 8443 with <em>HTTPS</em> using a self-signed developer
-certificate.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8443</span>:8443<span class="w"> </span>--name<span class="w"> </span>is-net-dev<span class="w"> </span>identityserver-net-dev:5.24.3601
+certificate. The certificate is created when the image is built and is valid for one
+year; every release gets a new one, so use a current image when it has expired.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8443</span>:8443<span class="w"> </span>--name<span class="w"> </span>is-net-dev<span class="w"> </span>ghcr.io/jugstalt/identityserver-net-dev:latest
 </pre></div>
 </div>
 <p>The application will be accessible at <a class="reference external" href="https://localhost:8443">https://localhost:8443</a></p>
@@ -175,20 +179,24 @@ certificate.</p>
 </ul>
 <section id="building-custom-images">
 <h2>Building Custom Images<a class="headerlink" href="#building-custom-images" title="Link to this heading">¶</a></h2>
-<p>Custom images can be built with the base image <code class="docutils literal notranslate"><span class="pre">gstalt/identityserver-net-base:{tag}</span></code>.
-A Dockerfile might look like this:</p>
-<div class="highlight-docker notranslate"><div class="highlight"><pre><span></span><span class="k">FROM</span><span class="w"> </span><span class="s">identityserver-net-base:latest</span>
+<p>Custom images (own configuration, settings or plugins) derive from
+<code class="docutils literal notranslate"><span class="pre">ghcr.io/jugstalt/identityserver-net:{tag}</span></code>. A Dockerfile might look like this:</p>
+<div class="highlight-docker notranslate"><div class="highlight"><pre><span></span><span class="k">FROM</span><span class="w"> </span><span class="s">ghcr.io/jugstalt/identityserver-net:7.26</span>
 
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
 
 <span class="c"># use an override directory with</span>
 <span class="c"># custom config, settings and plugin files</span>
-<span class="k">COPY</span><span class="w"> </span>/override<span class="w"> </span>.
-
-<span class="k">ENV</span><span class="w"> </span><span class="nv">ASPNETCORE_URLS</span><span class="o">=</span>http://*:8080
-<span class="k">EXPOSE</span><span class="w"> </span><span class="s">8080</span>
-
-<span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;dotnet&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;IdentityServer.dll&quot;</span><span class="p">]</span>
+<span class="k">COPY</span><span class="w"> </span>override/<span class="w"> </span>.
+</pre></div>
+</div>
+</section>
+<section id="building-the-images-from-source">
+<h2>Building the Images from Source<a class="headerlink" href="#building-the-images-from-source" title="Link to this heading">¶</a></h2>
+<p>The images are built with the NUKE build of the repository (Dockerfiles in <code class="docutils literal notranslate"><span class="pre">deploy/docker</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build.cmd<span class="w"> </span>DockerBuild
+<span class="c1"># without Docker Desktop, e.g. with wslc or podman</span>
+./build.cmd<span class="w"> </span>DockerBuild<span class="w"> </span>--container-cli<span class="w"> </span>wslc
 </pre></div>
 </div>
 </section>
@@ -210,6 +218,7 @@ A Dockerfile might look like this:</p>
                 <ul>
 <li><a class="reference internal" href="#">Installation with Docker</a><ul>
 <li><a class="reference internal" href="#building-custom-images">Building Custom Images</a></li>
+<li><a class="reference internal" href="#building-the-images-from-source">Building the Images from Source</a></li>
 </ul>
 </li>
 </ul>
@@ -240,7 +249,7 @@ A Dockerfile might look like this:</p>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

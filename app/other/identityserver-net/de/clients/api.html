@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>API Client &#8212; IdentityserverNET 7.0.0 Dokumentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=929a6565"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/translations.js?v=70a09b52"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=9bf55d28"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Stichwortverzeichnis" href="../genindex.html" />
@@ -103,7 +103,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Schnellsuche</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -111,14 +111,14 @@
       <input type="submit" value="Los" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Erste Schritte</a></li>
@@ -130,7 +130,9 @@
 <li class="toctree-l2"><a class="reference internal" href="advanced-options.html">Client-Referenz (Advanced Options)</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Weitere Admin-Werkzeuge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">Funktionsweise von IdentityServerNET</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Weitere Themen</a></li>
 </ul>
 
@@ -240,10 +242,10 @@ Die Scopes werden über den Parameter <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="s2">&quot;access_token&quot;</span><span class="p">:</span> <span class="s2">&quot;eyJhbGciOiJSUzI1NiIsImtpZCI6IkVCM...&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;expires_in&quot;</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span>
-    <span class="s2">&quot;token_type&quot;</span><span class="p">:</span> <span class="s2">&quot;Bearer&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;scope&quot;</span><span class="p">:</span> <span class="s2">&quot;my-api my-api.command&quot;</span>
+    <span class="s2">"access_token"</span><span class="p">:</span> <span class="s2">"eyJhbGciOiJSUzI1NiIsImtpZCI6IkVCM..."</span><span class="p">,</span>
+    <span class="s2">"expires_in"</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span>
+    <span class="s2">"token_type"</span><span class="p">:</span> <span class="s2">"Bearer"</span><span class="p">,</span>
+    <span class="s2">"scope"</span><span class="p">:</span> <span class="s2">"my-api my-api.command"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -258,8 +260,8 @@ Die Scopes werden über den Parameter <code class="docutils literal notranslate"
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dotnet<span class="w"> </span>add<span class="w"> </span>package<span class="w"> </span>IdentityServerNET.Clients
 </pre></div>
 </div>
-<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="kt">var</span><span class="w"> </span><span class="n">tokenClient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IdentityServerNET</span><span class="p">.</span><span class="n">Clients</span><span class="p">.</span><span class="n">TokenClient</span><span class="p">(</span><span class="s">&quot;my-api-commands&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">);</span>
-<span class="k">await</span><span class="w"> </span><span class="n">tokenClient</span><span class="p">.</span><span class="n">GetAccessToken</span><span class="p">(</span><span class="s">&quot;https://localhost:44300&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[]);</span>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="kt">var</span><span class="w"> </span><span class="n">tokenClient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IdentityServerNET</span><span class="p">.</span><span class="n">Clients</span><span class="p">.</span><span class="n">TokenClient</span><span class="p">(</span><span class="s">"my-api-commands"</span><span class="p">,</span><span class="w"> </span><span class="s">"secret"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">tokenClient</span><span class="p">.</span><span class="n">GetAccessToken</span><span class="p">(</span><span class="s">"https://localhost:44300"</span><span class="p">,</span><span class="w"> </span><span class="p">[]);</span>
 
 <span class="kt">var</span><span class="w"> </span><span class="n">accessToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tokenClient</span><span class="p">.</span><span class="n">AccessToken</span><span class="p">;</span>
 </pre></div>
@@ -274,7 +276,7 @@ Die Scopes werden über den Parameter <code class="docutils literal notranslate"
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="kt">var</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">();</span>
 
 <span class="c1">// Entdecke den Endpunkt des IdentityServers</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">discovery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">GetDiscoveryDocumentAsync</span><span class="p">(</span><span class="s">&quot;https://localhost:44300&quot;</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">discovery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">GetDiscoveryDocumentAsync</span><span class="p">(</span><span class="s">"https://localhost:44300"</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">discovery</span><span class="p">.</span><span class="n">IsError</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">discovery</span><span class="p">.</span><span class="n">Error</span><span class="p">);</span>
@@ -286,9 +288,9 @@ Die Scopes werden über den Parameter <code class="docutils literal notranslate"
 <span class="p">{</span>
 <span class="w">    </span><span class="n">Address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">discovery</span><span class="p">.</span><span class="n">TokenEndpoint</span><span class="p">,</span>
 
-<span class="w">    </span><span class="n">ClientId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;my-api-commands&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="n">ClientSecret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="n">Scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;my-api my-api.command&quot;</span>
+<span class="w">    </span><span class="n">ClientId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"my-api-commands"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ClientSecret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"secret"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"my-api my-api.command"</span>
 <span class="p">});</span>
 
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tokenResponse</span><span class="p">.</span><span class="n">IsError</span><span class="p">)</span>
@@ -321,13 +323,13 @@ In diesem Beispiel wird der Claim <code class="docutils literal notranslate"><sp
 
 <span class="c1">// ...</span>
 
-<span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddAuthentication</span><span class="p">(</span><span class="s">&quot;Bearer&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddJwtBearer</span><span class="p">(</span><span class="s">&quot;Bearer&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddAuthentication</span><span class="p">(</span><span class="s">"Bearer"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddJwtBearer</span><span class="p">(</span><span class="s">"Bearer"</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">Authority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://localhost:44300&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">Authority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://localhost:44300"</span><span class="p">;</span>
 <span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">RequireHttpsMetadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
 
-<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">Audience</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;my-api&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">Audience</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"my-api"</span><span class="p">;</span>
 <span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">TokenValidationParameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">()</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="n">ValidateIssuer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
@@ -340,12 +342,12 @@ In diesem Beispiel wird der Claim <code class="docutils literal notranslate"><sp
 <span class="n">builder</span><span class="p">.</span><span class="n">Services</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddAuthorization</span><span class="p">(</span><span class="n">options</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">&quot;query&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">"query"</span><span class="p">,</span>
 <span class="w">            </span><span class="n">policy</span><span class="w"> </span><span class="o">=&gt;</span>
-<span class="w">            </span><span class="n">policy</span><span class="p">.</span><span class="n">RequireClaim</span><span class="p">(</span><span class="s">&quot;scope&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my-api.query&quot;</span><span class="p">));</span>
-<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">&quot;command&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">policy</span><span class="p">.</span><span class="n">RequireClaim</span><span class="p">(</span><span class="s">"scope"</span><span class="p">,</span><span class="w"> </span><span class="s">"my-api.query"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">options</span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">"command"</span><span class="p">,</span>
 <span class="w">            </span><span class="n">policy</span><span class="w"> </span><span class="o">=&gt;</span>
-<span class="w">            </span><span class="n">policy</span><span class="p">.</span><span class="n">RequireClaim</span><span class="p">(</span><span class="s">&quot;scope&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my-api.command&quot;</span><span class="p">));</span>
+<span class="w">            </span><span class="n">policy</span><span class="p">.</span><span class="n">RequireClaim</span><span class="p">(</span><span class="s">"scope"</span><span class="p">,</span><span class="w"> </span><span class="s">"my-api.command"</span><span class="p">));</span>
 <span class="w">    </span><span class="p">});</span>
 
 <span class="c1">// ...</span>
@@ -369,8 +371,8 @@ In diesem Beispiel wird der Claim <code class="docutils literal notranslate"><sp
 Dabei wird dem Attribut das oben festgelegte <code class="docutils literal notranslate"><span class="pre">AuthenticationScheme</span></code> (<strong>Bearer</strong>) und die notwendige <code class="docutils literal notranslate"><span class="pre">Policy</span></code>
 (<strong>query</strong>, <strong>command</strong>) übergeben. Die Methoden dieser API-Controller können somit nur aufgerufen werden, wenn
 ein <strong>Bearer Token</strong> übergeben wird, der den <strong>scope</strong> <code class="docutils literal notranslate"><span class="pre">my-api.query</span></code> oder <code class="docutils literal notranslate"><span class="pre">my-api.command</span></code> enthält.</p>
-<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[Route(&quot;api/[controller]</span><span class="s">&quot;)]</span>
-<span class="na">[Authorize(AuthenticationSchemes = &quot;Bearer&quot;, Policy = &quot;query&quot;)]</span>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[Route("api/[controller]</span><span class="s">")]</span>
+<span class="na">[Authorize(AuthenticationSchemes = "Bearer", Policy = "query")]</span>
 <span class="na">[ApiController]</span>
 <span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MyApiQueryController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ControllerBase</span>
 <span class="p">{</span>
@@ -378,8 +380,8 @@ ein <strong>Bearer Token</strong> übergeben wird, der den <strong>scope</strong
 <span class="p">}</span>
 
 
-<span class="na">[Route(&quot;api/[controller]</span><span class="s">&quot;)]</span>
-<span class="na">[Authorize(AuthenticationSchemes = &quot;Bearer&quot;, Policy = &quot;command&quot;)]</span>
+<span class="na">[Route("api/[controller]</span><span class="s">")]</span>
+<span class="na">[Authorize(AuthenticationSchemes = "Bearer", Policy = "command")]</span>
 <span class="na">[ApiController]</span>
 <span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MyApiCommandController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ControllerBase</span>
 <span class="p">{</span>
@@ -456,7 +458,7 @@ ein <strong>Bearer Token</strong> übergeben wird, der den <strong>scope</strong
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

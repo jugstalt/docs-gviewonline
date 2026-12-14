@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Konfiguration &#8212; IdentityserverNET 7.0.0 Dokumentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=929a6565"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/translations.js?v=70a09b52"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=9bf55d28"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Stichwortverzeichnis" href="../genindex.html" />
     <link rel="search" title="Suche" href="../search.html" />
-    <link rel="next" title="Als Administrator anmelden" href="login-as-admin.html" />
+    <link rel="next" title="Update auf das v7-Sicherheitsrelease" href="upgrade-security-release.html" />
     <link rel="prev" title="Installation mit Aspire" href="installation-aspire.html" /> 
   </head><body data-dark_mode_code_blocks="true">
 
@@ -103,7 +103,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Schnellsuche</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -111,14 +111,14 @@
       <input type="submit" value="Los" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Erste Schritte</a><ul class="current">
@@ -129,6 +129,7 @@
 <li class="toctree-l2"><a class="reference internal" href="installation-kubernetes.html">Installation mit Kubernetes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation-aspire.html">Installation mit Aspire</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Konfiguration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html">Update auf das v7-Sicherheitsrelease</a></li>
 <li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Als Administrator anmelden</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin-server.html">Administration des Servers</a></li>
 </ul>
@@ -160,39 +161,39 @@ Umgebungsvariable <code class="docutils literal notranslate"><span class="pre">I
 </div>
 <p>Aufbau der Config-Datei:</p>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;IdentityServer&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">&quot;AssemblyName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w">  </span><span class="c1">// default: IdentityServerNET.ServerExtension.Default</span>
-<span class="w">        </span><span class="s2">&quot;ApplicationTitle&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">// default &quot;IdentityServerNET&quot;,</span>
-<span class="w">        </span><span class="s2">&quot;PublicOrigin&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;https://localhost:44300&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;StorageRootPath&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;c:\\apps\\identityserver-net&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;ConnectionStrings&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// default: null =&gt; all DBs in Memory</span>
+<span class="w">    </span><span class="s2">"IdentityServer"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"AssemblyName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w">  </span><span class="c1">// default: IdentityServerNET.ServerExtension.Default</span>
+<span class="w">        </span><span class="s2">"ApplicationTitle"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="c1">// default "IdentityServerNET",</span>
+<span class="w">        </span><span class="s2">"PublicOrigin"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://localhost:44300"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"StorageRootPath"</span><span class="o">:</span><span class="w"> </span><span class="s2">"c:\\apps\\identityserver-net"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ConnectionStrings"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// default: null =&gt; all DBs in Memory</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Crypto&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Crypto"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;SigningCredential&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// default: dateibasierte Speicherung unter &lt;StorageRootPath&gt;/storage/validation</span>
+<span class="w">        </span><span class="s2">"SigningCredential"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// default: dateibasierte Speicherung unter &lt;StorageRootPath&gt;/storage/validation</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Login&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Login"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Admin&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Admin"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Account&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Account"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Cookie&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Cookie"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Mail&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Mail"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Stores&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Stores"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="s2">&quot;Configure&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Configure"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
@@ -214,11 +215,22 @@ User- und Rollendatenbanken eingebunden werden.</p>
 <p>Beispiele folgen später im Abschnitt <strong>IdentityServerNET anpassen/erweitern</strong>.</p>
 <p>Der Wert kann weggelassen werden. In diesem Fall wird die Standard-Assembly
 <code class="docutils literal notranslate"><span class="pre">IdentityServerNET.ServerExtension.Default</span></code> verwendet.</p>
+<div class="admonition note">
+<p class="admonition-title">Bemerkung</p>
+<p>Seiten werden mit der Content Security Policy <code class="docutils literal notranslate"><span class="pre">script-src</span> <span class="pre">'self'</span></code> ausgeliefert: Inline-JavaScript
+(<code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code>-Blöcke, <code class="docutils literal notranslate"><span class="pre">onclick=&quot;...&quot;</span></code>) in eigenen Views oder Erweiterungen blockiert der Browser.
+Siehe <a class="reference internal" href="../internals/security-headers.html"><span class="doc">Security-Header und Content Security Policy</span></a>.</p>
+</div>
 </li>
 <li><p><strong>ApplicationTitle:</strong> Der Titel der Applikation, wie er in der Titelzeile angezeigt wird.</p></li>
 <li><p><strong>PublicOrigin:</strong> Die URL des <em>IdentityServerNET</em>, wie sie im Browser angezeigt wird.
 Dieser Wert ist erforderlich, damit verschiedene Tools des <em>IdentityServerNET</em> funktionieren,
-z. B. <strong>Secrets Vault</strong>.</p></li>
+z. B. <strong>Secrets Vault</strong>.
+Links in E-Mails (Passwort zurücksetzen, E-Mail-Bestätigung, E-Mail-Änderung) werden ebenfalls
+aus diesem Wert gebaut und nicht aus dem Host des Requests, der von außen manipuliert werden kann
+(<code class="docutils literal notranslate"><span class="pre">Host</span></code>- / <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Host</span></code>-Header). Liegt der Server hinter einem Pfad (z. B.
+<code class="docutils literal notranslate"><span class="pre">https://mein-server.com/identity</span></code>), muss dieser Pfad in <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> enthalten sein.
+<strong>Für produktive Installationen sollte</strong> <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> <strong>immer gesetzt werden.</strong></p></li>
 <li><p><strong>StorageRootPath:</strong> Hier kann ein Pfad angegeben werden, in dem <em>IdentityServerNET</em> verschiedene Informationen speichern kann, beispielsweise die
 Zertifikate zum Signieren von Tokens. Unterhalb dieses Ordners werden automatisch Unterordner entsprechend der Konfiguration erstellt, z. B. <code class="docutils literal notranslate"><span class="pre">storage</span></code>, <code class="docutils literal notranslate"><span class="pre">secretsvault</span></code>, usw.
 Wird dieser Pfad nicht angegeben, wird ein <strong>Standardpfad</strong> verwendet:</p>
@@ -231,15 +243,15 @@ Wird dieser Pfad nicht angegeben, wird ein <strong>Standardpfad</strong> verwend
 </section>
 <section id="abschnitt-connectionstrings">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">ConnectionStrings</span></code><a class="headerlink" href="#abschnitt-connectionstrings" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;ConnectionStrings&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;LiteDb&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;c:\\apps\\identityserver-net\\is_net.db&quot;</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"ConnectionStrings"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"LiteDb"</span><span class="o">:</span><span class="w"> </span><span class="s2">"c:\\apps\\identityserver-net\\is_net.db"</span>
 <span class="w">    </span><span class="c1">// or</span>
-<span class="w">    </span><span class="s2">&quot;LiteDb&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;is_net.db&quot;</span><span class="w">  </span><span class="c1">// store db in StorageRootPath</span>
+<span class="w">    </span><span class="s2">"LiteDb"</span><span class="o">:</span><span class="w"> </span><span class="s2">"is_net.db"</span><span class="w">  </span><span class="c1">// store db in StorageRootPath</span>
 <span class="w">    </span><span class="c1">// or</span>
 <span class="w">    </span><span class="p">...</span>
-<span class="w">    </span><span class="s2">&quot;FilesDb&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;c:\\apps\\identityserver-net\\storage&quot;</span><span class="w">  </span><span class="c1">// any path</span>
+<span class="w">    </span><span class="s2">"FilesDb"</span><span class="o">:</span><span class="w"> </span><span class="s2">"c:\\apps\\identityserver-net\\storage"</span><span class="w">  </span><span class="c1">// any path</span>
 <span class="w">    </span><span class="c1">// or</span>
-<span class="w">    </span><span class="s2">&quot;FilesDB&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;~&quot;</span><span class="w">  </span><span class="c1">// use the StorageRootPath as location</span>
+<span class="w">    </span><span class="s2">"FilesDB"</span><span class="o">:</span><span class="w"> </span><span class="s2">"~"</span><span class="w">  </span><span class="c1">// use the StorageRootPath as location</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -248,14 +260,14 @@ Wird dieser Pfad nicht angegeben, wird ein <strong>Standardpfad</strong> verwend
 die Daten <strong>InMemory</strong> gespeichert (bei einem Neustart der Applikation sind alle Daten verloren; dies sollte nur für Tests oder zur Entwicklung verwendet werden!).</p>
 <p>Alternativ können die einzelnen Datenbanken auch in unterschiedliche Speicherorte abgelegt werden. Dafür
 muss für jede <em>Klasse</em> eine separate Datenbankverbindung angegeben werden:</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;ConnectionStrings&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;Users&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;LiteDb&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;is_net.db&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;Roles&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;LiteDb&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;is_net.db&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;Clients&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;AzureStorage&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;UseDevelopmentStorage=true&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;Resources&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;MongoDb&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;mongodb://localhost:27017&quot;</span><span class="w"> </span><span class="p">},</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"ConnectionStrings"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Users"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"LiteDb"</span><span class="o">:</span><span class="w"> </span><span class="s2">"is_net.db"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"Roles"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"LiteDb"</span><span class="o">:</span><span class="w"> </span><span class="s2">"is_net.db"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"Clients"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"AzureStorage"</span><span class="o">:</span><span class="w"> </span><span class="s2">"UseDevelopmentStorage=true"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"Resources"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"MongoDb"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mongodb://localhost:27017"</span><span class="w"> </span><span class="p">},</span>
 
 <span class="w">    </span><span class="c1">// Fallback (here not necessary)</span>
-<span class="w">    </span><span class="s2">&quot;LiteDb&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;is_net.db&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"LiteDb"</span><span class="o">:</span><span class="w"> </span><span class="s2">"is_net.db"</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -268,17 +280,17 @@ einzeln angegeben, kann ein Fallback angegeben werden.</p>
 oder einer <strong>MongoDB</strong> gespeichert werden.</p>
 </div>
 <p>Seit Version 7 stehen zusätzlich <strong>relationale Datenbanken</strong> als Backend zur Verfügung:</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;ConnectionStrings&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"ConnectionStrings"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Microsoft SQL Server</span>
-<span class="w">    </span><span class="s2">&quot;SqlServer&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Server=localhost,1433;Database=identityserver;User Id=sa;Password=...;TrustServerCertificate=True&quot;</span>
+<span class="w">    </span><span class="s2">"SqlServer"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Server=localhost,1433;Database=identityserver;User Id=sa;Password=...;TrustServerCertificate=True"</span>
 
 <span class="w">    </span><span class="c1">// PostgreSQL</span>
-<span class="w">    </span><span class="s2">&quot;Postgres&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Host=localhost;Port=5432;Database=identityserver;Username=postgres;Password=postgres&quot;</span>
+<span class="w">    </span><span class="s2">"Postgres"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Host=localhost;Port=5432;Database=identityserver;Username=postgres;Password=postgres"</span>
 
 <span class="w">    </span><span class="c1">// SQLite</span>
-<span class="w">    </span><span class="s2">&quot;Sqlite&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Data Source=identityserver.db&quot;</span>
+<span class="w">    </span><span class="s2">"Sqlite"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Data Source=identityserver.db"</span>
 <span class="w">    </span><span class="c1">// or with explicit path</span>
-<span class="w">    </span><span class="s2">&quot;Sqlite&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Data Source=c:\\apps\\identityserver-net\\identityserver.db&quot;</span>
+<span class="w">    </span><span class="s2">"Sqlite"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Data Source=c:\\apps\\identityserver-net\\identityserver.db"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -288,11 +300,11 @@ oder einer <strong>MongoDB</strong> gespeichert werden.</p>
 <li><p><strong>Sqlite:</strong> Verbindungsstring für eine <strong>SQLite</strong>-Datenbankdatei. Die Datei und alle notwendigen Verzeichnisse werden automatisch angelegt.</p></li>
 </ul>
 <p>Auch für SQL-Backends können einzelne <em>Klassen</em> auf unterschiedliche Backends aufgeteilt werden:</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;ConnectionStrings&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;Users&quot;</span><span class="o">:</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;SqlServer&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Server=...;Database=identityserver;...&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;Roles&quot;</span><span class="o">:</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;SqlServer&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Server=...;Database=identityserver;...&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;Clients&quot;</span><span class="o">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;Postgres&quot;</span><span class="o">:</span><span class="w">  </span><span class="s2">&quot;Host=...;Database=identityserver;...&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;Resources&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;Sqlite&quot;</span><span class="o">:</span><span class="w">    </span><span class="s2">&quot;Data Source=identityserver.db&quot;</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"ConnectionStrings"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Users"</span><span class="o">:</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="s2">"SqlServer"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Server=...;Database=identityserver;..."</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"Roles"</span><span class="o">:</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="s2">"SqlServer"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Server=...;Database=identityserver;..."</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"Clients"</span><span class="o">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="s2">"Postgres"</span><span class="o">:</span><span class="w">  </span><span class="s2">"Host=...;Database=identityserver;..."</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"Resources"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Sqlite"</span><span class="o">:</span><span class="w">    </span><span class="s2">"Data Source=identityserver.db"</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -307,9 +319,9 @@ intern immer in Kleinschreibung gespeichert und verglichen.</p>
 </section>
 <section id="abschnitt-crypto">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Crypto</span></code><a class="headerlink" href="#abschnitt-crypto" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Crypto&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;Method&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;key&quot;</span><span class="p">,</span><span class="w">  </span><span class="c1">// key|data-protection|base64</span>
-<span class="w">    </span><span class="s2">&quot;Key&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="w">      </span><span class="c1">// protection key, if method=key</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Crypto"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Method"</span><span class="o">:</span><span class="w"> </span><span class="s2">"key"</span><span class="p">,</span><span class="w">  </span><span class="c1">// key|data-protection|base64</span>
+<span class="w">    </span><span class="s2">"Key"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w">      </span><span class="c1">// protection key, if method=key</span>
 <span class="p">},</span>
 </pre></div>
 </div>
@@ -328,10 +340,10 @@ Die Daten stehen dann nicht mehr im Klartext in der Datenbank.</p></li>
 </section>
 <section id="abschnitt-signingcredential">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">SigningCredential</span></code><a class="headerlink" href="#abschnitt-signingcredential" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;SigningCredential&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="s2">&quot;Storage&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;c:\\apps\\identityserver-net\\storage\\validation&quot;</span><span class="p">,</span><span class="w">  </span><span class="c1">// optional, default: &lt;StorageRootPath&gt;/storage/validation</span>
-<span class="w">  </span><span class="s2">&quot;CertPassword&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w">                                          </span><span class="c1">// optional, default: zufälliges Passwort pro Installation</span>
-<span class="w">  </span><span class="s2">&quot;InMemoryOnly&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w">                                            </span><span class="c1">// optional, default: false</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"SigningCredential"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="s2">"Storage"</span><span class="o">:</span><span class="w"> </span><span class="s2">"c:\\apps\\identityserver-net\\storage\\validation"</span><span class="p">,</span><span class="w">  </span><span class="c1">// optional, default: &lt;StorageRootPath&gt;/storage/validation</span>
+<span class="w">  </span><span class="s2">"CertPassword"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w">                                          </span><span class="c1">// optional, default: zufälliges Passwort pro Installation</span>
+<span class="w">  </span><span class="s2">"InMemoryOnly"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w">                                            </span><span class="c1">// optional, default: false</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -357,16 +369,16 @@ Tests oder zur Entwicklung verwenden, niemals in Produktion.</p></li>
 </section>
 <section id="abschnitt-login">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Login</span></code><a class="headerlink" href="#abschnitt-login" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Login&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;DenyForgotPasswordChallange&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">    </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenyRememberLogin&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">              </span><span class="c1">// default: false,</span>
-<span class="w">    </span><span class="s2">&quot;RememberLoginDefaultValue&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">      </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenyLocalLogin&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">                 </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;Passkey&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">&quot;AllowPasswordless&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">          </span><span class="c1">// default: false</span>
-<span class="w">        </span><span class="s2">&quot;AllowSecondFactor&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">          </span><span class="c1">// default: false</span>
-<span class="w">        </span><span class="s2">&quot;ServerDomain&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;identity.mein-server.com&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;RelyingPartyName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Meine App&quot;</span><span class="w">     </span><span class="c1">// default: &quot;IdentityServer&quot;</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Login"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"DenyForgotPasswordChallange"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">    </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenyRememberLogin"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">              </span><span class="c1">// default: false,</span>
+<span class="w">    </span><span class="s2">"RememberLoginDefaultValue"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">      </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenyLocalLogin"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">                 </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"Passkey"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"AllowPasswordless"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">          </span><span class="c1">// default: false</span>
+<span class="w">        </span><span class="s2">"AllowSecondFactor"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">          </span><span class="c1">// default: false</span>
+<span class="w">        </span><span class="s2">"ServerDomain"</span><span class="o">:</span><span class="w"> </span><span class="s2">"identity.mein-server.com"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"RelyingPartyName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Meine App"</span><span class="w">     </span><span class="c1">// default: "IdentityServer"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -407,15 +419,15 @@ kann nicht auf einer anderen Domain verwendet werden. <code class="docutils lite
 </section>
 <section id="abschnitt-admin">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Admin</span></code><a class="headerlink" href="#abschnitt-admin" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Admin&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;DenyAdminUsers&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">             </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenyAdminRoles&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">             </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenyAdminResources&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">         </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenyAdminClients&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">           </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenyAdminSecretsVault&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">      </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenySigningUI&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">              </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;DenyAdminCreateCerts&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">       </span><span class="c1">// default: false</span>
-<span class="w">    </span><span class="s2">&quot;AllowDataTransfer&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w">           </span><span class="c1">// default: false</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Admin"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"DenyAdminUsers"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">             </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenyAdminRoles"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">             </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenyAdminResources"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">         </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenyAdminClients"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">           </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenyAdminSecretsVault"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">      </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenySigningUI"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">              </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"DenyAdminCreateCerts"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">       </span><span class="c1">// default: false</span>
+<span class="w">    </span><span class="s2">"AllowDataTransfer"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w">           </span><span class="c1">// default: false</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -433,11 +445,22 @@ kann nicht auf einer anderen Domain verwendet werden. <code class="docutils lite
 Administratoren können damit alle Benutzer, Rollen, Clients und Ressourcen als JSON-Datei exportieren
 und in eine andere Instanz importieren. Bestehende Einträge werden beim Import übersprungen, nie überschrieben.
 Diese Option sollte nur während der Installations-/Migrationsphase aktiviert sein und danach wieder deaktiviert werden.</p>
+<p>Jeder Bereich erfordert die passende Admin-Rolle: Benutzer <code class="docutils literal notranslate"><span class="pre">user-administrator</span></code>, Rollen (und das Zuweisen
+von Rollen an importierte Benutzer) <code class="docutils literal notranslate"><span class="pre">role-administrator</span></code>, Clients <code class="docutils literal notranslate"><span class="pre">client-administrator</span></code> und Ressourcen
+<code class="docutils literal notranslate"><span class="pre">resource-administrator</span></code> (Realm-Administratoren: jeweils die <code class="docutils literal notranslate"><span class="pre">rolle&#64;realm</span></code>-Variante). Bereiche ohne
+passende Rolle – oder per <code class="docutils literal notranslate"><span class="pre">DenyAdmin*</span></code> abgeschaltete – fehlen im Export und werden beim Import übersprungen
+und gemeldet. Rollen, <code class="docutils literal notranslate"><span class="pre">role</span></code>-Claims sowie Client-/API-Scopes, die im Ziel-Realm nicht zulässig sind, werden
+beim Import entfernt und gemeldet.</p>
 <div class="admonition note">
 <p class="admonition-title">Bemerkung</p>
-<p>Passwort-Hashes werden mit exportiert – sie sind kompatibel, solange Quell- und Zielinstanz denselben
-ASP.NET Identity-Hashing-Algorithmus verwenden. Passkeys sind im Export enthalten, funktionieren jedoch
-auf einer anderen Domain nicht (WebAuthn ist domain-gebunden).</p>
+<p>Standardmäßig enthält der Export <strong>keine Zugangsdaten</strong>: Passwort-Hashes, Security-Stamps,
+2FA-Authenticator-Schlüssel/Recovery-Codes und der Fehlversuchszähler werden entfernt (der Sperrstatus
+bleibt erhalten); importierte Benutzer müssen ein neues Passwort setzen. Nur der <strong>System-Administrator</strong>
+kann <em>Include credentials</em> anhaken – eine solche Datei ist wie eine Passwort-Datenbank zu behandeln.
+Passwort-Hashes sind kompatibel, solange Quell- und Zielinstanz denselben ASP.NET Identity-Hashing-Algorithmus
+verwenden. Beim Import erhält jeder Benutzer einen neuen Security-Stamp; 2FA-Daten werden nur bei einem Import
+durch den System-Administrator übernommen. Passkeys sind im Export enthalten, funktionieren jedoch auf einer
+anderen Domain nicht (WebAuthn ist domain-gebunden).</p>
 </div>
 </li>
 </ul>
@@ -448,9 +471,9 @@ Datenbank zugreift wie die öffentliche Instanz.</p>
 </section>
 <section id="abschnitt-security">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Security</span></code><a class="headerlink" href="#abschnitt-security" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Security&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;PasswordHashing&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">&quot;Template&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;{password}{username}&quot;</span><span class="w">   </span><span class="c1">// default: &quot;{password}&quot;</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Security"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"PasswordHashing"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Template"</span><span class="o">:</span><span class="w"> </span><span class="s2">"{password}{username}"</span><span class="w">   </span><span class="c1">// default: "{password}"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -465,7 +488,7 @@ zusätzliche Benutzerdaten als Salz beigefügt haben, kann das Template entsprec
 <li><p><code class="docutils literal notranslate"><span class="pre">{username}</span></code> — der Benutzername</p></li>
 </ul>
 <p>Beispiel für ein Legacy-System, das <code class="docutils literal notranslate"><span class="pre">password</span> <span class="pre">+</span> <span class="pre">username</span></code> zusammengehasht hat:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Template&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{password}{username}</span><span class="s2">&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"Template"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{password}{username}</span><span class="s2">"</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -478,9 +501,9 @@ bei aktiviertem Rehashing korrekt verfährt.</p>
 </section>
 <section id="abschnitt-account">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Account</span></code><a class="headerlink" href="#abschnitt-account" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Account&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">     </span><span class="s2">&quot;DenyManageAccount&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">   </span><span class="c1">// default: false</span>
-<span class="w">     </span><span class="s2">&quot;DenyRegisterAccount&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// default: false</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Account"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="s2">"DenyManageAccount"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">   </span><span class="c1">// default: false</span>
+<span class="w">     </span><span class="s2">"DenyRegisterAccount"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// default: false</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -493,11 +516,11 @@ die Benutzerkonten verwalten sollen oder wenn die Account-Verwaltung bereits üb
 </section>
 <section id="abschnitt-cookie">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Cookie</span></code><a class="headerlink" href="#abschnitt-cookie" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Cookie&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;Name&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;identityserver-net-identity&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;Domain&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;identity.my-server.com&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;Path&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;/&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;ExpireDays&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">365</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Cookie"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"identityserver-net-identity"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Domain"</span><span class="o">:</span><span class="w"> </span><span class="s2">"identity.my-server.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"ExpireDays"</span><span class="o">:</span><span class="w"> </span><span class="mf">365</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -513,27 +536,27 @@ an den <strong>IdentityServerNET</strong> gesendet werden!</p>
 </section>
 <section id="abschnitt-mail">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Mail</span></code><a class="headerlink" href="#abschnitt-mail" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Mail&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;Smtp&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">&quot;FromEmail&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;no-reply@identityserver.net&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;FromName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;IdentityServer NET&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;SmtpServer&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;SmtpPort&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">1025</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Mail"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Smtp"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"FromEmail"</span><span class="o">:</span><span class="w"> </span><span class="s2">"no-reply@identityserver.net"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"FromName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"IdentityServer NET"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"SmtpServer"</span><span class="o">:</span><span class="w"> </span><span class="s2">"localhost"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"SmtpPort"</span><span class="o">:</span><span class="w"> </span><span class="mf">1025</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="c1">// or</span>
-<span class="w">    </span><span class="s2">&quot;MailJet&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">&quot;FromEmail&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;no-reply@identityserver.net&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;FromName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;IdentityServer NET&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;ApiKey&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;ApiSecret&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span>
+<span class="w">    </span><span class="s2">"MailJet"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"FromEmail"</span><span class="o">:</span><span class="w"> </span><span class="s2">"no-reply@identityserver.net"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"FromName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"IdentityServer NET"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ApiKey"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ApiSecret"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="c1">// or</span>
-<span class="w">    </span><span class="s2">&quot;SendGrid&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">&quot;FromEmail&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;no-reply@identityserver.net&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;FromName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;IdentityServer NET&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;ApiKey&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span>
+<span class="w">    </span><span class="s2">"SendGrid"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"FromEmail"</span><span class="o">:</span><span class="w"> </span><span class="s2">"no-reply@identityserver.net"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"FromName"</span><span class="o">:</span><span class="w"> </span><span class="s2">"IdentityServer NET"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ApiKey"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">&quot;TemplatesPath&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;custom/mails&quot;</span><span class="w">   </span><span class="c1">// optional, default: custom/mails</span>
+<span class="w">    </span><span class="s2">"TemplatesPath"</span><span class="o">:</span><span class="w"> </span><span class="s2">"custom/mails"</span><span class="w">   </span><span class="c1">// optional, default: custom/mails</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -550,6 +573,10 @@ Wird für ein Template keine Datei gefunden, greift ein eingebautes Standard-Tem
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">confirm-email.html</span></code> – Bestätigungsmail nach der Registrierung eines neuen Benutzers</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reset-password.html</span></code> – Mail zum Zurücksetzen des Passworts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">account-exists.html</span></code> – Wird verschickt, wenn sich jemand mit einer Adresse registrieren will, zu
+der bereits ein (bestätigtes) Konto existiert. Die Registrierung verrät auf der Seite nie, ob eine
+Adresse existiert; stattdessen bekommt der Inhaber des Postfachs diese Mail (<code class="docutils literal notranslate"><span class="pre">{{link}}</span></code> zeigt auf
+die Seite <em>Passwort vergessen</em>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">generic.html</span></code> – Standardtemplate für alle anderen E-Mails</p></li>
 </ul>
 <p>In den Templates können folgende Platzhalter verwendet werden:</p>
@@ -595,18 +622,18 @@ eingebaute Template zurückgegriffen.</p>
 <section id="abschnitt-stores">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Stores</span></code><a class="headerlink" href="#abschnitt-stores" title="Link to this heading">¶</a></h2>
 <p>Dieser optionale Abschnitt steuert serverseitige Stores, die während des Autorisierungsflows verwendet werden.</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Stores&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Stores"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Autorisierungsparameter-Store (Login ReturnUrl)</span>
-<span class="w">    </span><span class="s2">&quot;ParameterMessageStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedMemoryCache&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"ParameterMessageStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedMemoryCache"</span><span class="p">,</span>
 <span class="w">    </span><span class="c1">// oder</span>
-<span class="w">    </span><span class="s2">&quot;ParameterMessageStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedRedisCache&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;ParameterMessageStoreConnectionString&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;localhost:6379&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"ParameterMessageStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedRedisCache"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"ParameterMessageStoreConnectionString"</span><span class="o">:</span><span class="w"> </span><span class="s2">"localhost:6379"</span><span class="p">,</span>
 
 <span class="w">    </span><span class="c1">// PAR request_uri Store</span>
-<span class="w">    </span><span class="s2">&quot;PushedAuthorizationStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedMemoryCache&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"PushedAuthorizationStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedMemoryCache"</span><span class="p">,</span>
 <span class="w">    </span><span class="c1">// oder</span>
-<span class="w">    </span><span class="s2">&quot;PushedAuthorizationStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedRedisCache&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;PushedAuthorizationStoreConnectionString&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;localhost:6379&quot;</span>
+<span class="w">    </span><span class="s2">"PushedAuthorizationStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedRedisCache"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"PushedAuthorizationStoreConnectionString"</span><span class="o">:</span><span class="w"> </span><span class="s2">"localhost:6379"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -660,14 +687,14 @@ Instanz hat ihren eigenen Speicher).</p></li>
 Multi-Instanz-Deployments geeignet. Erfordert <code class="docutils literal notranslate"><span class="pre">ParameterMessageStoreConnectionString</span></code>.</p></li>
 </ul>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// In-Process-Memory (Einzelinstanz / Entwicklung)</span>
-<span class="s2">&quot;Stores&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;ParameterMessageStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedMemoryCache&quot;</span>
+<span class="s2">"Stores"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"ParameterMessageStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedMemoryCache"</span>
 <span class="p">}</span>
 
 <span class="c1">// Redis (Produktion, Multi-Instanz)</span>
-<span class="s2">&quot;Stores&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;ParameterMessageStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedRedisCache&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;ParameterMessageStoreConnectionString&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;redis-host:6379&quot;</span>
+<span class="s2">"Stores"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"ParameterMessageStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedRedisCache"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"ParameterMessageStoreConnectionString"</span><span class="o">:</span><span class="w"> </span><span class="s2">"redis-host:6379"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -691,14 +718,14 @@ für Einzelinstanz-Deployments.</p></li>
 Multi-Instanz-Deployments.</p></li>
 </ul>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// Einzelinstanz / Entwicklung</span>
-<span class="s2">&quot;Stores&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;PushedAuthorizationStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedMemoryCache&quot;</span>
+<span class="s2">"Stores"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"PushedAuthorizationStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedMemoryCache"</span>
 <span class="p">}</span>
 
 <span class="c1">// Produktion, Multi-Instanz</span>
-<span class="s2">&quot;Stores&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;PushedAuthorizationStore&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;DistributedRedisCache&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;PushedAuthorizationStoreConnectionString&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;redis-host:6379&quot;</span>
+<span class="s2">"Stores"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"PushedAuthorizationStore"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DistributedRedisCache"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"PushedAuthorizationStoreConnectionString"</span><span class="o">:</span><span class="w"> </span><span class="s2">"redis-host:6379"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -714,8 +741,8 @@ erforderlich.</p>
 <section id="abschnitt-endpoints">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Endpoints</span></code><a class="headerlink" href="#abschnitt-endpoints" title="Link to this heading">¶</a></h2>
 <p>Dieser optionale Abschnitt steuert, welche IdentityServer-Protokoll-Endpoints aktiv sind.</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Endpoints&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;EnablePushedAuthorization&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;false&quot;</span><span class="w">   </span><span class="c1">// Standard: true</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Endpoints"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"EnablePushedAuthorization"</span><span class="o">:</span><span class="w"> </span><span class="s2">"false"</span><span class="w">   </span><span class="c1">// Standard: true</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -734,10 +761,14 @@ abgewiesen.</p>
 </section>
 <section id="abschnitt-ratelimiting">
 <h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">RateLimiting</span></code><a class="headerlink" href="#abschnitt-ratelimiting" title="Link to this heading">¶</a></h2>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;RateLimiting&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;TokenEndpoint&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">&quot;PermitLimit&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">30</span><span class="p">,</span><span class="w">      </span><span class="c1">// optional, Standard: 30</span>
-<span class="w">        </span><span class="s2">&quot;WindowSeconds&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">60</span><span class="w">     </span><span class="c1">// optional, Standard: 60</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"RateLimiting"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"TokenEndpoint"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"PermitLimit"</span><span class="o">:</span><span class="w"> </span><span class="mf">30</span><span class="p">,</span><span class="w">      </span><span class="c1">// optional, Standard: 30</span>
+<span class="w">        </span><span class="s2">"WindowSeconds"</span><span class="o">:</span><span class="w"> </span><span class="mf">60</span><span class="w">     </span><span class="c1">// optional, Standard: 60</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"AccountMail"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"PermitLimit"</span><span class="o">:</span><span class="w"> </span><span class="mf">10</span><span class="p">,</span><span class="w">      </span><span class="c1">// optional, Standard: 10</span>
+<span class="w">        </span><span class="s2">"WindowSeconds"</span><span class="o">:</span><span class="w"> </span><span class="mf">600</span><span class="w">    </span><span class="c1">// optional, Standard: 600</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -751,23 +782,111 @@ gleitendes Zeitfenster begrenzt; alle anderen Endpoints sind davon nicht betroff
 <code class="docutils literal notranslate"><span class="pre">WindowSeconds</span></code>. Weitere Anfragen erhalten <code class="docutils literal notranslate"><span class="pre">429</span> <span class="pre">Too</span> <span class="pre">Many</span> <span class="pre">Requests</span></code>.</p></li>
 <li><p><strong>WindowSeconds:</strong> Länge des gleitenden Zeitfensters in Sekunden.</p></li>
 </ul>
+<p><code class="docutils literal notranslate"><span class="pre">AccountMail</span></code> begrenzt <code class="docutils literal notranslate"><span class="pre">POST</span></code>-Anfragen an die anonymen Seiten, die E-Mails verschicken
+(<code class="docutils literal notranslate"><span class="pre">/Identity/Account/Register</span></code>, <code class="docutils literal notranslate"><span class="pre">/Identity/Account/ExternalLogin</span></code>, <code class="docutils literal notranslate"><span class="pre">/Identity/Account/ForgotPassword</span></code>),
+pro Client-IP-Adresse in einem gemeinsamen Kontingent. Die Registrierung antwortet einheitlich und schreibt
+stattdessen dem Inhaber einer bestehenden Adresse; ohne diese Grenze ließen sich damit Postfächer fluten.</p>
 </section>
-<section id="abschnitt-configure">
-<h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Configure</span></code><a class="headerlink" href="#abschnitt-configure" title="Link to this heading">¶</a></h2>
-<p>Hier kann das Verhalten der <strong>IdentityServerNET</strong>-Anwendung über <em>Middlewares</em> gesteuert werden.</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Configure&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;UseHttpsRedirection&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;false&quot;</span><span class="p">,</span><span class="w">         </span><span class="c1">// default: true</span>
-<span class="w">    </span><span class="s2">&quot;AddXForwardedProtoMiddleware&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="w">  </span><span class="c1">// default: false</span>
+<section id="abschnitt-signing">
+<h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Signing</span></code><a class="headerlink" href="#abschnitt-signing" title="Link to this heading">¶</a></h2>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Signing"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"MaxLifetimeSeconds"</span><span class="o">:</span><span class="w"> </span><span class="mf">86400</span><span class="w">   </span><span class="c1">// optional, Standard: 86400 (24 h)</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p><strong>UseHttpsRedirection:</strong> Der IdentityServer leitet automatisch auf HTTPS-Verbindungen um. Läuft die Anwendung in einem <em>Kubernetes</em> Cluster, ist das nicht immer
-wünschenswert. Innerhalb des Clusters läuft die Anwendung oft über das HTTP-Protokoll, ist jedoch über den <em>Ingress</em> nur über HTTPS erreichbar.</p></li>
-<li><p><strong>AddXForwardedProtoMiddleware:</strong> Für <strong>IdentityServerNET</strong> ist ein Aufruf über HTTPS erforderlich! Wenn die automatische Umleitung mit <strong>UseHttpsRedirection</strong> deaktiviert wird,
-funktioniert der <strong>IdentityServer</strong> möglicherweise nicht wie erwartet. Die <strong>XForwardedProtoMiddleware</strong> sorgt dafür, dass der <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code> Header berücksichtigt wird.
-Wenn der <strong>IdentityServer</strong> in einem <em>Kubernetes</em> Cluster über den <em>Ingress</em> mit HTTPS aufgerufen wird, bleibt die Funktionalität des Servers auch dann bestehen,
-wenn die Kommunikation innerhalb des Clusters über HTTP erfolgt.</p></li>
+<li><p><strong>MaxLifetimeSeconds:</strong> Maximale Lebensdauer eines Tokens, das über die Payload-Signing-API
+(<code class="docutils literal notranslate"><span class="pre">/api/signing</span></code>) oder das Admin-Werkzeug <strong>Payload Signing</strong> erzeugt wird. Längere Laufzeiten
+werden abgelehnt. Weitere Einschränkungen signierter Payload-Tokens: siehe
+<a class="reference internal" href="../accessories/signing.html"><span class="doc">Payload Signing</span></a>.</p></li>
+</ul>
+</section>
+<section id="abschnitt-migrations-seeding">
+<h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Migrations</span></code> (Seeding)<a class="headerlink" href="#abschnitt-migrations-seeding" title="Link to this heading">¶</a></h2>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Migrations"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Enabled"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">            </span><span class="c1">// optional, Standard: nur in Development</span>
+<span class="w">    </span><span class="s2">"AdminPassword"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w">     </span><span class="c1">// optional, Standard: zufälliges Einmalpasswort</span>
+<span class="w">    </span><span class="c1">// IdentityResources, ApiResources, Roles, Users, Clients ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Befüllt eine leere Installation beim Start (Admin-Benutzer, Ressourcen, Rollen, Benutzer, Clients);
+bereits vorhandene Einträge werden übersprungen.</p>
+<ul class="simple">
+<li><p><strong>Enabled:</strong> <code class="docutils literal notranslate"><span class="pre">true</span></code> seedet in jeder Umgebung, <code class="docutils literal notranslate"><span class="pre">false</span></code> nie. Ohne Wert läuft das Seeding nur bei
+<code class="docutils literal notranslate"><span class="pre">ASPNETCORE_ENVIRONMENT=Development</span></code>. Die <code class="docutils literal notranslate"><span class="pre">dist</span></code>-Vorlagen laufen als <code class="docutils literal notranslate"><span class="pre">Production</span></code> und setzen
+<code class="docutils literal notranslate"><span class="pre">Enabled</span></code> explizit - einen Server im Modus <code class="docutils literal notranslate"><span class="pre">Development</span></code> nie öffentlich erreichbar machen.</p></li>
+<li><p><strong>AdminPassword:</strong> Passwort des Admin-Benutzers, der beim ersten Start angelegt wird. Fehlt der
+Wert, ist er leer oder der Platzhalter <code class="docutils literal notranslate"><span class="pre">CHANGE-ME</span></code>, wird ein zufälliges Passwort erzeugt,
+einmalig ins Log geschrieben und muss beim ersten Login geändert werden.</p></li>
+</ul>
+<p>Die vollständige Liste der Seeding-Einträge steht unter <a class="reference internal" href="installation-docker-compose.html"><span class="doc">Installation mit Docker Compose</span></a> und
+<a class="reference internal" href="installation-kubernetes.html"><span class="doc">Installation mit Kubernetes</span></a>.</p>
+</section>
+<section id="id1">
+<h2>Abschnitt <code class="docutils literal notranslate"><span class="pre">Security</span></code><a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"Security"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Mode"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Strict"</span><span class="p">,</span><span class="w">              </span><span class="c1">// Compatible (Standard) | Strict</span>
+<span class="w">    </span><span class="s2">"AllowInlineScripts"</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w">    </span><span class="c1">// Standard: false</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Mode:</strong> Bestimmt, was passiert, wenn sicherheitsrelevante Einstellungen <strong>fehlen</strong> (konfigurierte
+Einstellungen gelten immer). <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> (Standard) hält bestehende Installationen lauffähig:
+Forwarded-Header werden auch aus privaten Netzen übernommen, der Host-Filter meldet unbekannte Hosts nur,
+und der Issuer wird aus der Anfrage gebildet. <code class="docutils literal notranslate"><span class="pre">Strict</span></code> verwendet die strengen Werte (nur Loopback,
+unbekannte Hosts werden abgewiesen, Issuer = <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code>) und setzt <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> voraus. Die
+Admin-Seite <strong>Security Check</strong> (System-Administratoren) und das Start-Log zeigen, was vor dem Wechsel auf
+<code class="docutils literal notranslate"><span class="pre">Strict</span></code> konfiguriert werden sollte. Details: <a class="reference internal" href="upgrade-security-release.html"><span class="doc">Update auf das v7-Sicherheitsrelease</span></a>.</p></li>
+<li><p><strong>AllowInlineScripts:</strong> Erlaubt Inline-JavaScript in der Content Security Policy
+(<code class="docutils literal notranslate"><span class="pre">script-src</span> <span class="pre">'unsafe-inline'</span></code>) für eigene Views, die sich nicht sofort umstellen lassen. Der Security
+Check meldet das. Siehe <a class="reference internal" href="../internals/security-headers.html"><span class="doc">Security-Header und Content Security Policy</span></a>.</p></li>
+</ul>
+</section>
+<section id="reverse-proxy-forwarded-header-und-host-filter">
+<h2>Reverse Proxy, Forwarded-Header und Host-Filter<a class="headerlink" href="#reverse-proxy-forwarded-header-und-host-filter" title="Link to this heading">¶</a></h2>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"IdentityServer"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"PublicOrigin"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://auth.example.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"UseHttpsRedirection"</span><span class="o">:</span><span class="w"> </span><span class="s2">"false"</span><span class="p">,</span><span class="w">                 </span><span class="c1">// default: true</span>
+<span class="w">    </span><span class="s2">"ForwardedHeaders"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"KnownProxies"</span><span class="o">:</span><span class="w"> </span><span class="s2">"10.0.0.17"</span><span class="p">,</span><span class="w">                </span><span class="c1">// IP-Adressen, Liste oder mit "," / ";" getrennt</span>
+<span class="w">        </span><span class="s2">"KnownNetworks"</span><span class="o">:</span><span class="w"> </span><span class="s2">"10.0.0.0/8;172.16.0.0/12"</span><span class="p">,</span><span class="w"> </span><span class="c1">// CIDR-Netze</span>
+<span class="w">        </span><span class="s2">"ForwardLimit"</span><span class="o">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">                        </span><span class="c1">// auszuwertende Proxy-Hops, default: 1</span>
+<span class="w">        </span><span class="s2">"TrustAllProxies"</span><span class="o">:</span><span class="w"> </span><span class="s2">"false"</span><span class="w">                  </span><span class="c1">// unsicheres Alt-Verhalten, default: false</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"AllowedHosts"</span><span class="o">:</span><span class="w"> </span><span class="s2">"identityserver"</span><span class="p">,</span><span class="w">               </span><span class="c1">// zusätzliche Hosts, "*" schaltet den Host-Filter ab</span>
+<span class="w">    </span><span class="s2">"IssuerUri"</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="w">                                 </span><span class="c1">// default: PublicOrigin</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>UseHttpsRedirection:</strong> Der IdentityServer leitet automatisch auf HTTPS um. Hinter einem Proxy oder Ingress, der
+TLS terminiert (der Container selbst spricht HTTP), auf <code class="docutils literal notranslate"><span class="pre">false</span></code> setzen.</p></li>
+<li><p><strong>ForwardedHeaders:</strong> <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code>, <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code> und <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Host</span></code> werden <strong>nur</strong> von
+vertrauenswürdigen Proxies übernommen. Loopback (<code class="docutils literal notranslate"><span class="pre">127.0.0.0/8</span></code>, <code class="docutils literal notranslate"><span class="pre">::1</span></code>) ist immer vertrauenswürdig. Ohne
+<strong>KnownProxies</strong> / <strong>KnownNetworks</strong> vertraut der Security-Modus <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> zusätzlich allen privaten Netzen
+(<code class="docutils literal notranslate"><span class="pre">10.0.0.0/8</span></code>, <code class="docutils literal notranslate"><span class="pre">172.16.0.0/12</span></code>, <code class="docutils literal notranslate"><span class="pre">192.168.0.0/16</span></code>, <code class="docutils literal notranslate"><span class="pre">fc00::/7</span></code>); <code class="docutils literal notranslate"><span class="pre">Strict</span></code> vertraut nur Loopback. Die Adresse
+des Proxys unter <strong>KnownProxies</strong> bzw. sein Netz unter <strong>KnownNetworks</strong> eintragen (dann gelten nur diese). Sonst sieht
+im Modus <code class="docutils literal notranslate"><span class="pre">Strict</span></code>
+der Server die IP-Adresse des Proxies statt der des Clients (Rate-Limiting, Bot-Erkennung) und das Schema <code class="docutils literal notranslate"><span class="pre">http</span></code>
+statt <code class="docutils literal notranslate"><span class="pre">https</span></code>. Die vertrauenswürdigen Netze so eng wie möglich wählen: Jeder Host darin kann beliebige Client-IPs
+vorgeben. <strong>TrustAllProxies</strong> stellt das alte Verhalten wieder her (Header von jedem Client werden übernommen) und
+schreibt beim Start eine Warnung - nicht auf öffentlich erreichbaren Servern verwenden.</p></li>
+<li><p><strong>Host-Filter:</strong> Ist <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> gesetzt, werden nur Anfragen angenommen, deren Host (nach Auswertung der
+Forwarded-Header eines vertrauenswürdigen Proxies) der Host von <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code>, <code class="docutils literal notranslate"><span class="pre">localhost</span></code>/<code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>/<code class="docutils literal notranslate"><span class="pre">[::1]</span></code>
+oder ein Eintrag aus <strong>AllowedHosts</strong> ist (z. B. der interne Service-Name, wenn andere Container den Server direkt
+aufrufen; Platzhalter wie <code class="docutils literal notranslate"><span class="pre">*.example.com</span></code> sind erlaubt). Andere Anfragen erhalten <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code> - im
+Security-Modus <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> erst, wenn <strong>AllowedHosts</strong> gesetzt ist; bis dahin werden sie nur auf der Seite
+Security Check gemeldet.
+<code class="docutils literal notranslate"><span class="pre">AllowedHosts:</span> <span class="pre">&quot;*&quot;</span></code> schaltet den Filter ab. Ist die ASP.NET-Core-Einstellung <code class="docutils literal notranslate"><span class="pre">AllowedHosts</span></code> (oberste Ebene)
+gesetzt, gilt stattdessen dieser Filter (Achtung: er prüft den rohen <code class="docutils literal notranslate"><span class="pre">Host</span></code>-Header <em>vor</em> der Auswertung der
+Forwarded-Header).</p></li>
+<li><p><strong>IssuerUri:</strong> Der <code class="docutils literal notranslate"><span class="pre">iss</span></code> aller Tokens und des Discovery-Dokuments. Im Security-Modus <code class="docutils literal notranslate"><span class="pre">Strict</span></code> ist der Standard
+<code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> (ohne abschließenden <code class="docutils literal notranslate"><span class="pre">/</span></code>); im Modus <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> wird er wie in früheren Versionen aus der
+Anfrage gebildet, solange er nicht gesetzt ist. Auf den Issuer setzen, den die Clients erwarten.</p></li>
+<li><p><strong>AddXForwardedProtoMiddleware:</strong> <em>veraltet und ohne Wirkung</em> (es wird eine Warnung geloggt). <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code>
+wird von der oben beschriebenen Forwarded-Header-Auswertung berücksichtigt, nur für vertrauenswürdige Proxies.</p></li>
 </ul>
 </section>
 </section>
@@ -806,7 +925,10 @@ wenn die Kommunikation innerhalb des Clusters über HTTP erfolgt.</p></li>
 <li><a class="reference internal" href="#abschnitt-stores">Abschnitt <code class="docutils literal notranslate"><span class="pre">Stores</span></code></a></li>
 <li><a class="reference internal" href="#abschnitt-endpoints">Abschnitt <code class="docutils literal notranslate"><span class="pre">Endpoints</span></code></a></li>
 <li><a class="reference internal" href="#abschnitt-ratelimiting">Abschnitt <code class="docutils literal notranslate"><span class="pre">RateLimiting</span></code></a></li>
-<li><a class="reference internal" href="#abschnitt-configure">Abschnitt <code class="docutils literal notranslate"><span class="pre">Configure</span></code></a></li>
+<li><a class="reference internal" href="#abschnitt-signing">Abschnitt <code class="docutils literal notranslate"><span class="pre">Signing</span></code></a></li>
+<li><a class="reference internal" href="#abschnitt-migrations-seeding">Abschnitt <code class="docutils literal notranslate"><span class="pre">Migrations</span></code> (Seeding)</a></li>
+<li><a class="reference internal" href="#id1">Abschnitt <code class="docutils literal notranslate"><span class="pre">Security</span></code></a></li>
+<li><a class="reference internal" href="#reverse-proxy-forwarded-header-und-host-filter">Reverse Proxy, Forwarded-Header und Host-Filter</a></li>
 </ul>
 </li>
 </ul>
@@ -828,7 +950,7 @@ wenn die Kommunikation innerhalb des Clusters über HTTP erfolgt.</p></li>
 
             <div class="right">
                 
-                    <a href="login-as-admin.html"><span>Als Administrator anmelden</span><span class="icon">&gt;</span></a>
+                    <a href="upgrade-security-release.html"><span>Update auf das v7-Sicherheitsrelease</span><span class="icon">&gt;</span></a>
                 
             </div>
         </div>
@@ -837,7 +959,7 @@ wenn die Kommunikation innerhalb des Clusters über HTTP erfolgt.</p></li>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

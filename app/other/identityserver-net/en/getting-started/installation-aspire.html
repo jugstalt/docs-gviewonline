@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Installation with Aspire &#8212; IdentityserverNET 7.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=efe5be6f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -102,7 +102,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,14 +110,14 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
@@ -128,12 +128,15 @@
 <li class="toctree-l2"><a class="reference internal" href="installation-kubernetes.html">Installation with Kubernetes</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Installation with Aspire</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html">Upgrading to the v7 security release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin-server.html">Server Administration</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Managing Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">How IdentityServerNET Works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
 </ul>
 
@@ -158,48 +161,48 @@ via the <strong>.NET Aspire AppHost</strong>.</p>
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h2>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="kt">var</span><span class="w"> </span><span class="n">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DistributedApplication</span><span class="p">.</span><span class="n">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
 
-<span class="kt">var</span><span class="w"> </span><span class="n">webApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">AddProject</span><span class="o">&lt;</span><span class="n">Projects</span><span class="p">.</span><span class="n">ClientWeb</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;clientweb&quot;</span><span class="p">);</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">webApi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">AddProject</span><span class="o">&lt;</span><span class="n">Projects</span><span class="p">.</span><span class="n">ClientApi</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;clientapi&quot;</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">webApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">AddProject</span><span class="o">&lt;</span><span class="n">Projects</span><span class="p">.</span><span class="n">ClientWeb</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"clientweb"</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">webApi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">AddProject</span><span class="o">&lt;</span><span class="n">Projects</span><span class="p">.</span><span class="n">ClientApi</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"clientapi"</span><span class="p">);</span>
 
-<span class="kt">var</span><span class="w"> </span><span class="n">identityServer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">AddIdentityServerNET</span><span class="p">(</span><span class="s">&quot;is-net-dev&quot;</span><span class="p">)</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">identityServer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">AddIdentityServerNET</span><span class="p">(</span><span class="s">"is-net-dev"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="n">WithMailPit</span><span class="p">()</span><span class="w">                      </span><span class="c1">// start a local mail catcher</span>
 <span class="w">    </span><span class="c1">// .WithMailDev()                   // alternative mail catcher</span>
 <span class="w">    </span><span class="c1">// .WithBindMountPersistance()      // persist data between restarts</span>
 
 <span class="w">    </span><span class="p">.</span><span class="n">WithConfiguration</span><span class="p">(</span><span class="n">config</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">config</span>
-<span class="w">        </span><span class="p">.</span><span class="n">WithApplicationTitle</span><span class="p">(</span><span class="s">&quot;My Dev Identity Server&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">WithApplicationTitle</span><span class="p">(</span><span class="s">"My Dev Identity Server"</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="n">RememberLoginDefaultValue</span><span class="p">(</span><span class="k">true</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="n">DenyForgotPasswordChallange</span><span class="p">()</span>
 <span class="w">        </span><span class="p">.</span><span class="n">DenyManageAccount</span><span class="p">()</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
-<span class="w">        </span><span class="p">.</span><span class="n">AddAdminPassword</span><span class="p">(</span><span class="s">&quot;admin&quot;</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="n">AddIdentityResources</span><span class="p">([</span><span class="s">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;profile&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;role&quot;</span><span class="p">])</span>
-<span class="w">        </span><span class="p">.</span><span class="n">AddApiResource</span><span class="p">(</span><span class="s">&quot;my-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;read&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;write&quot;</span><span class="p">],</span><span class="w"> </span><span class="n">apiSecret</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;apisecret&quot;</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="n">AddUserRoles</span><span class="p">([</span><span class="s">&quot;editor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;viewer&quot;</span><span class="p">])</span>
-<span class="w">        </span><span class="p">.</span><span class="n">WithUser</span><span class="p">(</span><span class="s">&quot;dev@example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;dev&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;editor&quot;</span><span class="p">])</span>
-<span class="w">        </span><span class="p">.</span><span class="n">AddWebApplicationClient</span><span class="p">(</span><span class="s">&quot;my-webapp&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">webApp</span><span class="p">,</span>
-<span class="w">            </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;profile&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;role&quot;</span><span class="p">])</span>
-<span class="w">        </span><span class="p">.</span><span class="n">AddApiClient</span><span class="p">(</span><span class="s">&quot;my-api-client&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;my-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my-api.read&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my-api.write&quot;</span><span class="p">])</span>
+<span class="w">        </span><span class="p">.</span><span class="n">AddAdminPassword</span><span class="p">(</span><span class="s">"admin"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">AddIdentityResources</span><span class="p">([</span><span class="s">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s">"profile"</span><span class="p">,</span><span class="w"> </span><span class="s">"role"</span><span class="p">])</span>
+<span class="w">        </span><span class="p">.</span><span class="n">AddApiResource</span><span class="p">(</span><span class="s">"my-api"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"read"</span><span class="p">,</span><span class="w"> </span><span class="s">"write"</span><span class="p">],</span><span class="w"> </span><span class="n">apiSecret</span><span class="p">:</span><span class="w"> </span><span class="s">"apisecret"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">AddUserRoles</span><span class="p">([</span><span class="s">"editor"</span><span class="p">,</span><span class="w"> </span><span class="s">"viewer"</span><span class="p">])</span>
+<span class="w">        </span><span class="p">.</span><span class="n">WithUser</span><span class="p">(</span><span class="s">"dev@example.com"</span><span class="p">,</span><span class="w"> </span><span class="s">"dev"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"editor"</span><span class="p">])</span>
+<span class="w">        </span><span class="p">.</span><span class="n">AddWebApplicationClient</span><span class="p">(</span><span class="s">"my-webapp"</span><span class="p">,</span><span class="w"> </span><span class="s">"secret"</span><span class="p">,</span><span class="w"> </span><span class="n">webApp</span><span class="p">,</span>
+<span class="w">            </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s">"profile"</span><span class="p">,</span><span class="w"> </span><span class="s">"role"</span><span class="p">])</span>
+<span class="w">        </span><span class="p">.</span><span class="n">AddApiClient</span><span class="p">(</span><span class="s">"my-api-client"</span><span class="p">,</span><span class="w"> </span><span class="s">"secret"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"my-api"</span><span class="p">,</span><span class="w"> </span><span class="s">"my-api.read"</span><span class="p">,</span><span class="w"> </span><span class="s">"my-api.write"</span><span class="p">])</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="n">WithExternalProviders</span><span class="p">(</span><span class="n">ext</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ext</span>
 <span class="w">        </span><span class="p">.</span><span class="n">AddMicrosoftIdentityWeb</span><span class="p">(</span>
-<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="n">Configuration</span><span class="p">.</span><span class="n">GetSection</span><span class="p">(</span><span class="s">&quot;IdentityServer:External:MicrosoftIdentityWeb&quot;</span><span class="p">))</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="n">Configuration</span><span class="p">.</span><span class="n">GetSection</span><span class="p">(</span><span class="s">"IdentityServer:External:MicrosoftIdentityWeb"</span><span class="p">))</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
 
-<span class="n">webApi</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Authorization:Authority&quot;</span><span class="p">)</span>
+<span class="n">webApi</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">"Authorization:Authority"</span><span class="p">)</span>
 <span class="w">      </span><span class="p">.</span><span class="n">WaitFor</span><span class="p">(</span><span class="n">identityServer</span><span class="p">);</span>
 
-<span class="n">webApp</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;OpenIdConnectAuthentication:Authority&quot;</span><span class="p">)</span>
+<span class="n">webApp</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">"OpenIdConnectAuthentication:Authority"</span><span class="p">)</span>
 <span class="w">      </span><span class="p">.</span><span class="n">WaitFor</span><span class="p">(</span><span class="n">identityServer</span><span class="p">);</span>
 
 <span class="n">builder</span><span class="p">.</span><span class="n">Build</span><span class="p">().</span><span class="n">Run</span><span class="p">();</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">AddIdentityServerNET(containerName)</span></code> starts a container from the
-<code class="docutils literal notranslate"><span class="pre">gstalt/identityserver-net-dev</span></code> image (<a class="reference external" href="https://hub.docker.com/r/gstalt/identityserver-net-dev">https://hub.docker.com/r/gstalt/identityserver-net-dev</a>).
+<code class="docutils literal notranslate"><span class="pre">ghcr.io/jugstalt/identityserver-net-dev</span></code> image (<a class="reference external" href="https://github.com/jugstalt/IdentityServerNET/pkgs/container/identityserver-net-dev">https://github.com/jugstalt/IdentityServerNET/pkgs/container/identityserver-net-dev</a>).
 This image is built with a <strong>self-signed development certificate</strong> so that HTTPS works
 out of the box — a requirement for many OAuth/OIDC flows.</p>
 <div class="admonition note">
@@ -215,7 +218,7 @@ This is expected for development use — you can safely proceed past the warning
 <p>Starts an <a class="reference external" href="https://hub.docker.com/r/axllent/mailpit">axllent/mailpit</a> mail catcher
 and automatically wires its SMTP address into IdentityServerNET. Use it to inspect
 outgoing emails (registration confirmation, password reset, etc.) in a browser UI.</p>
-<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="p">.</span><span class="n">AddIdentityServerNET</span><span class="p">(</span><span class="s">&quot;is-net&quot;</span><span class="p">)</span>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="p">.</span><span class="n">AddIdentityServerNET</span><span class="p">(</span><span class="s">"is-net"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="n">WithMailPit</span><span class="p">()</span><span class="w">            </span><span class="c1">// optional: smtpPort to pin the host port</span>
 <span class="w">    </span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
 </pre></div>
@@ -331,8 +334,8 @@ Leave empty to inherit from the request host.</p></td>
 </table>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithConfiguration</span><span class="p">(</span><span class="n">config</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">config</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AllowPasskeyPasswordless</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="n">WithPasskeyServerDomain</span><span class="p">(</span><span class="s">&quot;example.com&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">WithPasskeyRelyingPartyName</span><span class="p">(</span><span class="s">&quot;My App&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithPasskeyServerDomain</span><span class="p">(</span><span class="s">"example.com"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithPasskeyRelyingPartyName</span><span class="p">(</span><span class="s">"My App"</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -404,7 +407,7 @@ that do not yet exist — existing entries are never overwritten.</p>
 <section id="admin-password">
 <h3>Admin password<a class="headerlink" href="#admin-password" title="Link to this heading">¶</a></h3>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddAdminPassword</span><span class="p">(</span><span class="s">&quot;admin&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddAdminPassword</span><span class="p">(</span><span class="s">"admin"</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -412,9 +415,9 @@ that do not yet exist — existing entries are never overwritten.</p>
 <section id="identity-resources">
 <h3>Identity resources<a class="headerlink" href="#identity-resources" title="Link to this heading">¶</a></h3>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddIdentityResources</span><span class="p">([</span><span class="s">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;profile&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;email&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;role&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddIdentityResources</span><span class="p">([</span><span class="s">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s">"profile"</span><span class="p">,</span><span class="w"> </span><span class="s">"email"</span><span class="p">,</span><span class="w"> </span><span class="s">"role"</span><span class="p">])</span>
 <span class="w">    </span><span class="c1">// or one by one:</span>
-<span class="w">    </span><span class="p">.</span><span class="n">WithIdentityResource</span><span class="p">(</span><span class="s">&quot;openid&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithIdentityResource</span><span class="p">(</span><span class="s">"openid"</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -424,10 +427,10 @@ that do not yet exist — existing entries are never overwritten.</p>
 <p>Scopes are created as <code class="docutils literal notranslate"><span class="pre">{name}.{scope}</span></code> sub-scopes. The top-level scope <code class="docutils literal notranslate"><span class="pre">{name}</span></code>
 is always added automatically.</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddApiResource</span><span class="p">(</span><span class="s">&quot;my-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;read&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;write&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddApiResource</span><span class="p">(</span><span class="s">"my-api"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"read"</span><span class="p">,</span><span class="w"> </span><span class="s">"write"</span><span class="p">])</span>
 
 <span class="w">    </span><span class="c1">// With an API secret for token introspection:</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddApiResource</span><span class="p">(</span><span class="s">&quot;my-secured-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;query&quot;</span><span class="p">],</span><span class="w"> </span><span class="n">apiSecret</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;apisecret&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddApiResource</span><span class="p">(</span><span class="s">"my-secured-api"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"query"</span><span class="p">],</span><span class="w"> </span><span class="n">apiSecret</span><span class="p">:</span><span class="w"> </span><span class="s">"apisecret"</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -438,9 +441,9 @@ use the API resource credentials — not the OAuth client credentials.</p>
 <section id="roles">
 <h3>Roles<a class="headerlink" href="#roles" title="Link to this heading">¶</a></h3>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddUserRoles</span><span class="p">([</span><span class="s">&quot;admin&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;editor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;viewer&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddUserRoles</span><span class="p">([</span><span class="s">"admin"</span><span class="p">,</span><span class="w"> </span><span class="s">"editor"</span><span class="p">,</span><span class="w"> </span><span class="s">"viewer"</span><span class="p">])</span>
 <span class="w">    </span><span class="c1">// or:</span>
-<span class="w">    </span><span class="p">.</span><span class="n">WithUserRole</span><span class="p">(</span><span class="s">&quot;custom-role&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithUserRole</span><span class="p">(</span><span class="s">"custom-role"</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -448,7 +451,7 @@ use the API resource credentials — not the OAuth client credentials.</p>
 <section id="users">
 <h3>Users<a class="headerlink" href="#users" title="Link to this heading">¶</a></h3>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
-<span class="w">    </span><span class="p">.</span><span class="n">WithUser</span><span class="p">(</span><span class="s">&quot;alice@example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;password&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;editor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;viewer&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithUser</span><span class="p">(</span><span class="s">"alice@example.com"</span><span class="p">,</span><span class="w"> </span><span class="s">"password"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"editor"</span><span class="p">,</span><span class="w"> </span><span class="s">"viewer"</span><span class="p">])</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -459,33 +462,33 @@ use the API resource credentials — not the OAuth client credentials.</p>
 <p><strong>1. Convenience methods (recommended)</strong></p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
 <span class="w">    </span><span class="c1">// Authorization Code + PKCE — URL derived from an Aspire resource:</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddWebApplicationClient</span><span class="p">(</span><span class="s">&quot;my-app&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">webApp</span><span class="p">,</span>
-<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;profile&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;role&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddWebApplicationClient</span><span class="p">(</span><span class="s">"my-app"</span><span class="p">,</span><span class="w"> </span><span class="s">"secret"</span><span class="p">,</span><span class="w"> </span><span class="n">webApp</span><span class="p">,</span>
+<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s">"profile"</span><span class="p">,</span><span class="w"> </span><span class="s">"role"</span><span class="p">])</span>
 
 <span class="w">    </span><span class="c1">// Authorization Code + PKCE — URL as a string:</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddWebApplicationClient</span><span class="p">(</span><span class="s">&quot;partner-app&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;https://partner.example.com&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;profile&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="n">additionalGrantTypes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;urn:ietf:params:oauth:grant-type:device_code&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddWebApplicationClient</span><span class="p">(</span><span class="s">"partner-app"</span><span class="p">,</span><span class="w"> </span><span class="s">"secret"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://partner.example.com"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s">"profile"</span><span class="p">],</span>
+<span class="w">        </span><span class="n">additionalGrantTypes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"urn:ietf:params:oauth:grant-type:device_code"</span><span class="p">])</span>
 
 <span class="w">    </span><span class="c1">// Machine-to-machine (Client Credentials):</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddApiClient</span><span class="p">(</span><span class="s">&quot;backend-service&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;my-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my-api.read&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddApiClient</span><span class="p">(</span><span class="s">"backend-service"</span><span class="p">,</span><span class="w"> </span><span class="s">"secret"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"my-api"</span><span class="p">,</span><span class="w"> </span><span class="s">"my-api.read"</span><span class="p">])</span>
 
 <span class="w">    </span><span class="c1">// JavaScript / SPA (no client secret, PKCE only):</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddJavaScriptClient</span><span class="p">(</span><span class="s">&quot;my-spa&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;https://spa.example.com&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;profile&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddJavaScriptClient</span><span class="p">(</span><span class="s">"my-spa"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://spa.example.com"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s">"profile"</span><span class="p">])</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>2. Generic ``AddClient()``</strong></p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithMigrations</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">m</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddClient</span><span class="p">(</span><span class="n">ClientType</span><span class="p">.</span><span class="n">WebApplication</span><span class="p">,</span>
-<span class="w">               </span><span class="n">clientId</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-app&quot;</span><span class="p">,</span>
-<span class="w">               </span><span class="n">clientSecret</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">,</span>
-<span class="w">               </span><span class="n">resource</span><span class="p">:</span><span class="w"> </span><span class="n">webApp</span><span class="p">,</span><span class="w">           </span><span class="c1">// or: clientUrl: &quot;https://...&quot;</span>
-<span class="w">               </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;profile&quot;</span><span class="p">],</span>
-<span class="w">               </span><span class="n">additionalRedirectUris</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;signin-callback&quot;</span><span class="p">],</span>
-<span class="w">               </span><span class="n">additionalGrantTypes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;urn:ietf:params:oauth:grant-type:device_code&quot;</span><span class="p">])</span>
+<span class="w">               </span><span class="n">clientId</span><span class="p">:</span><span class="w"> </span><span class="s">"my-app"</span><span class="p">,</span>
+<span class="w">               </span><span class="n">clientSecret</span><span class="p">:</span><span class="w"> </span><span class="s">"secret"</span><span class="p">,</span>
+<span class="w">               </span><span class="n">resource</span><span class="p">:</span><span class="w"> </span><span class="n">webApp</span><span class="p">,</span><span class="w">           </span><span class="c1">// or: clientUrl: "https://..."</span>
+<span class="w">               </span><span class="n">scopes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s">"profile"</span><span class="p">],</span>
+<span class="w">               </span><span class="n">additionalRedirectUris</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"signin-callback"</span><span class="p">],</span>
+<span class="w">               </span><span class="n">additionalGrantTypes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"urn:ietf:params:oauth:grant-type:device_code"</span><span class="p">])</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -545,14 +548,14 @@ use the API resource credentials — not the OAuth client credentials.</p>
 <section id="addmicrosoftidentityweb-section">
 <h3><code class="docutils literal notranslate"><span class="pre">AddMicrosoftIdentityWeb(section)</span></code><a class="headerlink" href="#addmicrosoftidentityweb-section" title="Link to this heading">¶</a></h3>
 <p>Reads configuration from an <code class="docutils literal notranslate"><span class="pre">IConfigurationSection</span></code>:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;IdentityServer&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;External&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;MicrosoftIdentityWeb&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Microsoft Identity&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;Domain&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mydomain.onmicrosoft.com&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;TenantId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;ClientId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;ClientSecret&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"IdentityServer"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"External"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"MicrosoftIdentityWeb"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Microsoft Identity"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Domain"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mydomain.onmicrosoft.com"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"TenantId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"ClientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"ClientSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
@@ -561,7 +564,7 @@ use the API resource credentials — not the OAuth client credentials.</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">WithExternalProviders</span><span class="p">(</span><span class="n">ext</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">ext</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddMicrosoftIdentityWeb</span><span class="p">(</span>
 <span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="n">Configuration</span><span class="p">.</span><span class="n">GetSection</span><span class="p">(</span>
-<span class="w">            </span><span class="s">&quot;IdentityServer:External:MicrosoftIdentityWeb&quot;</span><span class="p">))</span>
+<span class="w">            </span><span class="s">"IdentityServer:External:MicrosoftIdentityWeb"</span><span class="p">))</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -571,10 +574,10 @@ use the API resource credentials — not the OAuth client credentials.</p>
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
 <p>Link IdentityServerNET to another Aspire resource so its URL is injected as a
 configuration value:</p>
-<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="n">webApi</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Authorization:Authority&quot;</span><span class="p">)</span>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="n">webApi</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">"Authorization:Authority"</span><span class="p">)</span>
 <span class="w">      </span><span class="p">.</span><span class="n">WaitFor</span><span class="p">(</span><span class="n">identityServer</span><span class="p">);</span>
 
-<span class="n">webApp</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;OpenIdConnectAuthentication:Authority&quot;</span><span class="p">)</span>
+<span class="n">webApp</span><span class="p">.</span><span class="n">AddReference</span><span class="p">(</span><span class="n">identityServer</span><span class="p">,</span><span class="w"> </span><span class="s">"OpenIdConnectAuthentication:Authority"</span><span class="p">)</span>
 <span class="w">      </span><span class="p">.</span><span class="n">WaitFor</span><span class="p">(</span><span class="n">identityServer</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -588,53 +591,54 @@ of IdentityServerNET will be written (using <code class="docutils literal notran
 container, dev seeding can be configured in <code class="docutils literal notranslate"><span class="pre">appsettings.Development.json</span></code>
 inside the IdentityServer project.</p>
 <p><code class="docutils literal notranslate"><span class="pre">DevMigrationService</span></code> reads the <code class="docutils literal notranslate"><span class="pre">IdentityServer:Migrations</span></code> section at startup
-in <em>Development</em> mode and automatically creates clients, resources, roles, and users —
+in <em>Development</em> mode (or in any environment when <code class="docutils literal notranslate"><span class="pre">IdentityServer:Migrations:Enabled</span></code>
+is <code class="docutils literal notranslate"><span class="pre">true</span></code>) and automatically creates clients, resources, roles, and users —
 only when an in-memory or fresh database is used.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;IdentityServer&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;Migrations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;AdminPassword&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;IdentityResources&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;openid&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;profile&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;role&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"IdentityServer"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Migrations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"AdminPassword"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"IdentityResources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openid"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"profile"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"role"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">&quot;ApiResources&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"ApiResources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my-api&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;ApiSecret&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;apisecret&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;Scopes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;write&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">          </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-api"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ApiSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"apisecret"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"Scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"write"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">          </span><span class="p">]</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">&quot;Roles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;editor&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;viewer&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="nt">"Roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"editor"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"viewer"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">&quot;Users&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"Users"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dev@example.com&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;Password&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dev&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;Roles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;editor&quot;</span><span class="w"> </span><span class="p">]</span>
+<span class="w">          </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dev@example.com"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"Password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dev"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"Roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"editor"</span><span class="w"> </span><span class="p">]</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">&quot;Clients&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"Clients"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;ClientType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;WebApplication&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;ClientId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my-webapp&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;ClientSecret&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;secret&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;ClientUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://localhost:44360&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;AdditionalRedirectUris&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;ManualCode/Callback&quot;</span><span class="w"> </span><span class="p">],</span>
-<span class="w">          </span><span class="nt">&quot;AdditionalGrantTypes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;urn:ietf:params:oauth:grant-type:device_code&quot;</span><span class="w"> </span><span class="p">],</span>
-<span class="w">          </span><span class="nt">&quot;Scopes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;openid&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;profile&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;role&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;offline_access&quot;</span><span class="w"> </span><span class="p">]</span>
+<span class="w">          </span><span class="nt">"ClientType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WebApplication"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ClientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-webapp"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ClientSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ClientUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://localhost:44360"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"AdditionalRedirectUris"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"ManualCode/Callback"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">          </span><span class="nt">"AdditionalGrantTypes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"urn:ietf:params:oauth:grant-type:device_code"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">          </span><span class="nt">"Scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"openid"</span><span class="p">,</span><span class="w"> </span><span class="s2">"profile"</span><span class="p">,</span><span class="w"> </span><span class="s2">"role"</span><span class="p">,</span><span class="w"> </span><span class="s2">"offline_access"</span><span class="w"> </span><span class="p">]</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;ClientType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ApiClient&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;ClientId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my-api-client&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;ClientSecret&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;secret&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;Scopes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">&quot;my-api&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;my-api.read&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;my-api.write&quot;</span><span class="w"> </span><span class="p">]</span>
+<span class="w">          </span><span class="nt">"ClientType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ApiClient"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ClientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-api-client"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ClientSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"Scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"my-api"</span><span class="p">,</span><span class="w"> </span><span class="s2">"my-api.read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"my-api.write"</span><span class="w"> </span><span class="p">]</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
@@ -645,8 +649,9 @@ only when an in-memory or fresh database is used.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><code class="docutils literal notranslate"><span class="pre">Migrations</span></code> (with a capital M) is the correct key name as of the current version.
-This section is only applied in <em>Development</em> mode — production databases are never
-modified by this configuration.</p>
+This section is only applied in <em>Development</em> mode, or when
+<code class="docutils literal notranslate"><span class="pre">IdentityServer:Migrations:Enabled</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code> disables it everywhere).
+Existing entries are never overwritten.</p>
 </div>
 </section>
 </section>
@@ -728,7 +733,7 @@ modified by this configuration.</p>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

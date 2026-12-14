@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Signing Certificates &#8212; IdentityserverNET 7.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=efe5be6f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Additional Topics" href="../etc/index.html" />
+    <link rel="next" title="Security Headers and Content Security Policy" href="security-headers.html" />
     <link rel="prev" title="How IdentityServerNET Works" href="index.html" /> 
   </head><body data-dark_mode_code_blocks="true">
 
@@ -102,7 +102,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,14 +110,14 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Getting Started</a></li>
@@ -126,6 +126,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">How IdentityServerNET Works</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Signing Certificates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security-headers.html">Security Headers and Content Security Policy</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
@@ -151,10 +152,10 @@ This page describes how those certificates are created, stored, rotated, and cle
 <p>By default, certificates are stored as password-protected <code class="docutils literal notranslate"><span class="pre">.pfx</span></code> files under
 <code class="docutils literal notranslate"><span class="pre">&lt;StorageRootPath&gt;/storage/validation</span></code> (see <a class="reference internal" href="../getting-started/configuration.html"><span class="doc">Configuration</span></a>).
 This is the default even without any explicit <code class="docutils literal notranslate"><span class="pre">SigningCredential</span></code> configuration.</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;SigningCredential&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="s2">&quot;Storage&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;c:\\apps\\identityserver-net\\storage\\validation&quot;</span><span class="p">,</span><span class="w">  </span><span class="c1">// optional override</span>
-<span class="w">  </span><span class="s2">&quot;CertPassword&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w">                                          </span><span class="c1">// optional</span>
-<span class="w">  </span><span class="s2">&quot;InMemoryOnly&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w">                                            </span><span class="c1">// optional, default: false</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"SigningCredential"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="s2">"Storage"</span><span class="o">:</span><span class="w"> </span><span class="s2">"c:\\apps\\identityserver-net\\storage\\validation"</span><span class="p">,</span><span class="w">  </span><span class="c1">// optional override</span>
+<span class="w">  </span><span class="s2">"CertPassword"</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w">                                          </span><span class="c1">// optional</span>
+<span class="w">  </span><span class="s2">"InMemoryOnly"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w">                                            </span><span class="c1">// optional, default: false</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -202,10 +203,10 @@ just before a rotation remains verifiable afterwards, instead of suddenly failin
 <p>A background service checks periodically whether the newest certificate has become older than a
 configurable threshold, and if so, creates a new one - all without requiring the application to
 restart. This is tunable via the same <code class="docutils literal notranslate"><span class="pre">SigningCredential</span></code> configuration section:</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;SigningCredential&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="s2">&quot;CheckInterval&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;06:00:00&quot;</span><span class="p">,</span><span class="w">     </span><span class="c1">// optional, default: 6 hours</span>
-<span class="w">  </span><span class="s2">&quot;RenewIfOlderThanDays&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">60</span><span class="p">,</span><span class="w">      </span><span class="c1">// optional, default: 60</span>
-<span class="w">  </span><span class="s2">&quot;CacheDuration&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;00:15:00&quot;</span><span class="w">      </span><span class="c1">// optional, default: 15 minutes</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"SigningCredential"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="s2">"CheckInterval"</span><span class="o">:</span><span class="w"> </span><span class="s2">"06:00:00"</span><span class="p">,</span><span class="w">     </span><span class="c1">// optional, default: 6 hours</span>
+<span class="w">  </span><span class="s2">"RenewIfOlderThanDays"</span><span class="o">:</span><span class="w"> </span><span class="mf">60</span><span class="p">,</span><span class="w">      </span><span class="c1">// optional, default: 60</span>
+<span class="w">  </span><span class="s2">"CacheDuration"</span><span class="o">:</span><span class="w"> </span><span class="s2">"00:15:00"</span><span class="w">      </span><span class="c1">// optional, default: 15 minutes</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -310,7 +311,7 @@ storage. Default: 15 minutes.</p></td>
 
             <div class="right">
                 
-                    <a href="../etc/index.html"><span>Additional Topics</span><span class="icon">&gt;</span></a>
+                    <a href="security-headers.html"><span>Security Headers and Content Security Policy</span><span class="icon">&gt;</span></a>
                 
             </div>
         </div>
@@ -319,7 +320,7 @@ storage. Default: 15 minutes.</p></td>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

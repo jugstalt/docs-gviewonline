@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Payload Signing &#8212; IdentityserverNET 7.0.0 Dokumentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=929a6565"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/translations.js?v=70a09b52"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=9bf55d28"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Stichwortverzeichnis" href="../genindex.html" />
@@ -103,7 +103,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Schnellsuche</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -111,24 +111,26 @@
       <input type="submit" value="Los" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Erste Schritte</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Clients verwalten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Weitere Admin-Werkzeuge</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="secretsvault.html">Secrets Vault</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Payload Signing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="createcerts.html">Selbst-signierte Zertifikate erstellen</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">Funktionsweise von IdentityServerNET</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Weitere Themen</a></li>
 </ul>
 
@@ -146,15 +148,41 @@
 <p>Mit <strong>Payload Signing</strong> kann ein beliebiger Payload (Dictionary) in einen JWT-Token verpackt werden.
 Das Erstellen eines Tokens kann entweder über die <em>Admin-Seite</em> oder durch einen API-Aufruf eines
 berechtigten Clients erfolgen.</p>
+<div class="admonition important">
+<p class="admonition-title">Wichtig</p>
+<p><strong>Einschränkungen (ab v7, Security-Fix C1)</strong></p>
+<ul class="simple">
+<li><p>Reservierte Protokoll- und Berechtigungs-Claims können nicht signiert werden, z. B. <code class="docutils literal notranslate"><span class="pre">iss</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sub</span></code>, <code class="docutils literal notranslate"><span class="pre">aud</span></code>, <code class="docutils literal notranslate"><span class="pre">exp</span></code>, <code class="docutils literal notranslate"><span class="pre">nbf</span></code>, <code class="docutils literal notranslate"><span class="pre">iat</span></code>, <code class="docutils literal notranslate"><span class="pre">jti</span></code>, <code class="docutils literal notranslate"><span class="pre">scope</span></code>, <code class="docutils literal notranslate"><span class="pre">scp</span></code>, <code class="docutils literal notranslate"><span class="pre">client_id</span></code> (und alle
+<code class="docutils literal notranslate"><span class="pre">client_*</span></code>), <code class="docutils literal notranslate"><span class="pre">azp</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>, <code class="docutils literal notranslate"><span class="pre">roles</span></code>, <code class="docutils literal notranslate"><span class="pre">groups</span></code>, <code class="docutils literal notranslate"><span class="pre">amr</span></code>, <code class="docutils literal notranslate"><span class="pre">acr</span></code>, <code class="docutils literal notranslate"><span class="pre">idp</span></code>, <code class="docutils literal notranslate"><span class="pre">auth_time</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sid</span></code>, <code class="docutils literal notranslate"><span class="pre">cnf</span></code>, <code class="docutils literal notranslate"><span class="pre">act</span></code>, <code class="docutils literal notranslate"><span class="pre">realm</span></code>. Claim-Namen dürfen nur Buchstaben, Ziffern, <code class="docutils literal notranslate"><span class="pre">_</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code> und
+<code class="docutils literal notranslate"><span class="pre">.</span></code> enthalten (keine URI-Claim-Typen). Solche Anfragen liefern <code class="docutils literal notranslate"><span class="pre">success=false</span></code>.</p></li>
+<li><p>Die Lebensdauer muss zwischen 1 Sekunde und <code class="docutils literal notranslate"><span class="pre">IdentityServer:Signing:MaxLifetimeSeconds</span></code>
+liegen (Default: <code class="docutils literal notranslate"><span class="pre">86400</span></code> = 24 h).</p></li>
+<li><p>Interaktive (Cookie-)Aufrufe von <code class="docutils literal notranslate"><span class="pre">/api/signing</span></code> erfordern die globale Rolle
+<code class="docutils literal notranslate"><span class="pre">identityserver-signing-administrator</span></code> und werden bei <code class="docutils literal notranslate"><span class="pre">DenySigningUI</span></code> abgelehnt.</p></li>
+<li><p>API-Clients (Bearer) benötigen ein echtes <strong>Access-Token</strong> (JWT-Header <code class="docutils literal notranslate"><span class="pre">typ=at+jwt</span></code>, Claim
+<code class="docutils literal notranslate"><span class="pre">client_id</span></code>) mit Audience <code class="docutils literal notranslate"><span class="pre">signing-api</span></code> <strong>und</strong> dem Scope <code class="docutils literal notranslate"><span class="pre">signing-api</span></code>. Tokens ohne den
+Scope erhalten <code class="docutils literal notranslate"><span class="pre">403</span></code>, andere Token-Typen <code class="docutils literal notranslate"><span class="pre">401</span></code>.</p></li>
+<li><p>Signierte Payload-Tokens tragen den JWT-Header <code class="docutils literal notranslate"><span class="pre">typ=custom+jwt</span></code> (bisher <code class="docutils literal notranslate"><span class="pre">at+jwt</span></code>). Sie sind
+keine Access-Tokens: Secrets-Vault-API und Signing-API lehnen sie ab (<code class="docutils literal notranslate"><span class="pre">401</span></code>).
+Prüfungen, die für Payload-Tokens explizit <code class="docutils literal notranslate"><span class="pre">typ=at+jwt</span></code> erwartet haben, müssen stattdessen
+<code class="docutils literal notranslate"><span class="pre">custom+jwt</span></code> akzeptieren (<code class="docutils literal notranslate"><span class="pre">SigningApiClient.GetValidated*</span></code> prüft <code class="docutils literal notranslate"><span class="pre">typ</span></code> nicht).</p></li>
+<li><p>Der Issuer des Tokens ist immer die Issuer-URI des IdentityServers (früher wurde er aus dem
+Request-Host bzw. sogar aus dem <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code>-Header abgeleitet).</p></li>
+</ul>
+</div>
 <section id="jwt-token-uber-die-admin-seite">
 <h2>JWT-Token über die Admin-Seite<a class="headerlink" href="#jwt-token-uber-die-admin-seite" title="Link to this heading">¶</a></h2>
 <p>Um als Administrator einen <strong>JWT-Token</strong> zu erzeugen, navigiert man auf der <em>Admin-Seite</em>
 zum Bereich <code class="docutils literal notranslate"><span class="pre">Sign</span> <span class="pre">Payload</span> <span class="pre">UI</span></code>.</p>
 <p>Hier kann ein <strong>Payload</strong> (Dictionary) im JSON-Format angegeben werden, aus dem
 ein Token erzeugt wird:</p>
-<a class="reference internal image-reference" href="../_images/signing1.png"><img alt="../_images/signing1.png" src="../_images/signing1.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="../_images/signing1.png"><img alt="../_images/signing1.png" src="../_images/signing1.png" width="300" />
+</a>
 <p>Der erzeugte Token enthält dann die folgenden Informationen:</p>
-<a class="reference internal image-reference" href="../_images/signing2.png"><img alt="../_images/signing2.png" src="../_images/signing2.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="../_images/signing2.png"><img alt="../_images/signing2.png" src="../_images/signing2.png" width="300" />
+</a>
 </section>
 <section id="jwt-token-uber-die-signing-api">
 <h2>JWT-Token über die Signing API<a class="headerlink" href="#jwt-token-uber-die-signing-api" title="Link to this heading">¶</a></h2>
@@ -221,20 +249,20 @@ um auf die <strong>Signing API</strong> zuzugreifen:</p>
 
 <span class="c1">// ...</span>
 
-<span class="kt">string</span><span class="w"> </span><span class="n">issuerAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://localhost:44300&quot;</span><span class="p">,</span>
-<span class="w">       </span><span class="n">clientId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;signing-client&quot;</span><span class="p">,</span>
-<span class="w">       </span><span class="n">clientSecret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;secret&quot;</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">issuerAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://localhost:44300"</span><span class="p">,</span>
+<span class="w">       </span><span class="n">clientId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"signing-client"</span><span class="p">,</span>
+<span class="w">       </span><span class="n">clientSecret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"secret"</span><span class="p">;</span>
 
 <span class="kt">var</span><span class="w"> </span><span class="n">singingApiClient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SigningApiClient</span><span class="p">(</span><span class="n">clientId</span><span class="p">,</span><span class="w"> </span><span class="n">clientSecret</span><span class="p">);</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">signingResponse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">singingApiClient</span><span class="p">.</span><span class="n">SignData</span><span class="p">(</span><span class="n">issuerAddress</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NameValueCollection</span><span class="p">()</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;name&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;doc1&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;hash&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;1234567890&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">"name"</span><span class="p">,</span><span class="w"> </span><span class="s">"doc1"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="s">"hash"</span><span class="p">,</span><span class="w"> </span><span class="s">"1234567890"</span><span class="w"> </span><span class="p">}</span>
 <span class="p">});</span>
 
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">signingResponse</span><span class="p">.</span><span class="n">Succeded</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">false</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">Exception</span><span class="p">(</span><span class="s">$&quot;Signing response error: {signingResponse.ErrorMessage}&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">Exception</span><span class="p">(</span><span class="s">$"Signing response error: {signingResponse.ErrorMessage}"</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="kt">var</span><span class="w"> </span><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">signingResponse</span><span class="p">.</span><span class="n">SecurityToken</span>
@@ -247,21 +275,21 @@ um auf die <strong>Signing API</strong> zuzugreifen:</p>
 die Gültigkeit des Tokens prüfen und einzelne Claims abfragen. .NET Core bietet dafür
 verschiedene Möglichkeiten. Einige Methoden sind ebenfalls im <strong>NuGet</strong>-Paket
 <code class="docutils literal notranslate"><span class="pre">IdentityServerNET.Clients</span></code> enthalten.</p>
-<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="kt">string</span><span class="w"> </span><span class="n">issuerAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://localhost:44300&quot;</span><span class="p">,</span>
-<span class="w">       </span><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;...&quot;</span><span class="p">,</span>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="kt">string</span><span class="w"> </span><span class="n">issuerAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://localhost:44300"</span><span class="p">,</span>
+<span class="w">       </span><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"..."</span><span class="p">,</span>
 
 <span class="c1">// Validate a token and get a claim</span>
 
 <span class="kt">var</span><span class="w"> </span><span class="n">hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">SigningApiClient</span><span class="p">.</span><span class="n">GetValidatedClaimFromToken</span><span class="p">(</span>
 <span class="w">            </span><span class="n">token</span><span class="p">,</span>
 <span class="w">            </span><span class="n">issuerAddress</span><span class="p">,</span>
-<span class="w">            </span><span class="s">&quot;hash&quot;</span>
+<span class="w">            </span><span class="s">"hash"</span>
 <span class="w">        </span><span class="p">);</span>
 <span class="c1">// or</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">dictionay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">SigningApiClient</span><span class="p">.</span><span class="n">GetValidatedClaimsFromToken</span><span class="p">(</span>
 <span class="w">            </span><span class="n">token</span><span class="p">,</span>
 <span class="w">            </span><span class="n">issuerAddress</span><span class="p">,</span>
-<span class="w">            </span><span class="na">[&quot;name&quot;, &quot;hash&quot;]</span>
+<span class="w">            </span><span class="na">["name", "hash"]</span>
 <span class="w">        </span><span class="p">);</span>
 </pre></div>
 </div>
@@ -323,7 +351,7 @@ verschiedene Möglichkeiten. Einige Methoden sind ebenfalls im <strong>NuGet</st
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

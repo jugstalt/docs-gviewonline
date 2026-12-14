@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Installation on Windows &#8212; IdentityserverNET 7.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=efe5be6f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -102,7 +102,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,14 +110,14 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
@@ -128,12 +128,15 @@
 <li class="toctree-l2"><a class="reference internal" href="installation-kubernetes.html">Installation with Kubernetes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation-aspire.html">Installation with Aspire</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html">Upgrading to the v7 security release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin-server.html">Server Administration</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Managing Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">How IdentityServerNET Works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
 </ul>
 
@@ -158,12 +161,14 @@ should display the following framework in the output:</p>
 </pre></div>
 </div>
 </div>
-<p>For Windows, ZIP files named <code class="docutils literal notranslate"><span class="pre">identityservernet-win-x64-{version}.zip</span></code> are available under <a class="reference external" href="https://github.com/jugstalt/IdentityServerNET/releases">Releases</a>.</p>
+<p>For Windows, ZIP files named <code class="docutils literal notranslate"><span class="pre">identityserver_net_{version}_win-x64.zip</span></code> are available under <a class="reference external" href="https://github.com/jugstalt/IdentityServerNET/releases">Releases</a>.</p>
 <p>The ZIP file contains a folder named after the version number:</p>
-<a class="reference internal image-reference" href="../_images/install-windows1.png"><img alt="../_images/install-windows1.png" src="../_images/install-windows1.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/install-windows1.png"><img alt="../_images/install-windows1.png" src="../_images/install-windows1.png" width="400" />
+</a>
 <p>This folder can be copied to any location, for example, <code class="docutils literal notranslate"><span class="pre">C:\apps\identityserver-net</span></code>. Inside the folder, you will find the application itself
 (in the <code class="docutils literal notranslate"><span class="pre">app</span></code> directory) as well as a <strong>bat file</strong> to start the application:</p>
-<a class="reference internal image-reference" href="../_images/install-windows2.png"><img alt="../_images/install-windows2.png" src="../_images/install-windows2.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/install-windows2.png"><img alt="../_images/install-windows2.png" src="../_images/install-windows2.png" width="400" />
+</a>
 <section id="starting-the-application-locally">
 <h2>Starting the Application Locally<a class="headerlink" href="#starting-the-application-locally" title="Link to this heading">¶</a></h2>
 <p>You can start the application locally using the <strong>bat file</strong> <code class="docutils literal notranslate"><span class="pre">start-with-dev-https.bat</span></code>.
@@ -185,10 +190,12 @@ signed by a trusted authority, the browser may display a warning
 <section id="integrating-the-application-in-iis">
 <h2>Integrating the Application in IIS<a class="headerlink" href="#integrating-the-application-in-iis" title="Link to this heading">¶</a></h2>
 <p>To integrate the application in IIS, first create an <code class="docutils literal notranslate"><span class="pre">ApplicationPool</span></code>:</p>
-<a class="reference internal image-reference" href="../_images/install-windows3.png"><img alt="../_images/install-windows3.png" src="../_images/install-windows3.png" style="width: 320px;" /></a>
+<a class="reference internal image-reference" href="../_images/install-windows3.png"><img alt="../_images/install-windows3.png" src="../_images/install-windows3.png" width="320" />
+</a>
 <p>Using this <strong>Application Pool</strong>, you can now create a new <strong>web application</strong>.
 The physical path should be the <code class="docutils literal notranslate"><span class="pre">app</span></code> directory:</p>
-<a class="reference internal image-reference" href="../_images/install-windows4.png"><img alt="../_images/install-windows4.png" src="../_images/install-windows4.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/install-windows4.png"><img alt="../_images/install-windows4.png" src="../_images/install-windows4.png" width="400" />
+</a>
 </section>
 </section>
 
@@ -239,7 +246,7 @@ The physical path should be the <code class="docutils literal notranslate"><span
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

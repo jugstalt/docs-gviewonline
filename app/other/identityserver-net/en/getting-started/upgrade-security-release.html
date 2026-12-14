@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Upgrading to the v7 security release &#8212; IdentityserverNET 7.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
+    <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/petite-vue.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Log in as Administrator" href="login-as-admin.html" />
+    <link rel="prev" title="Configuration" href="configuration.html" /> 
+  </head><body data-dark_mode_code_blocks="true">
+
+<div id="top_nav">
+    
+
+    <nav>
+        
+            
+        
+
+        <p id="toggle_sidebar">
+            <a href="#" title="Toggle sidebar">|||</a>
+        </p>
+        <h1><a href="../index.html" title="Go to homepage">IdentityserverNET 7.0.0 documentation</a></h1>
+
+        <a id="mode_toggle" href="#" @click.prevent="handleClick" :title="mode">
+    <template v-if="mode == 'light'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_light"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M67.48,18.073c1.913,-1.912 1.913,-5.018 0,-6.931c-1.912,-1.912 -5.018,-1.912 -6.931,0l-6.798,6.799c-1.912,1.912 -1.912,5.018 0,6.931c1.913,1.912 5.018,1.912 6.931,-0l6.798,-6.799Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.728,61.108c1.912,-1.913 1.912,-5.018 -0,-6.931c-1.913,-1.913 -5.019,-1.913 -6.931,-0l-6.799,6.798c-1.912,1.913 -1.912,5.019 0,6.931c1.913,1.913 5.019,1.913 6.931,0l6.799,-6.798Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.682,54.177c-1.913,-1.913 -5.018,-1.913 -6.931,-0c-1.912,1.913 -1.912,5.018 0,6.931l6.798,6.798c1.913,1.913 5.019,1.913 6.931,0c1.913,-1.912 1.913,-5.018 0,-6.931l-6.798,-6.798Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M4.901,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901l-0,9.614c-0,2.705 2.196,4.901 4.9,4.901c2.705,-0 4.901,-2.196 4.901,-4.901l0,-9.614Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M18.929,11.142c-1.912,-1.912 -5.018,-1.912 -6.931,0c-1.912,1.913 -1.912,5.019 0,6.931l6.799,6.799c1.912,1.912 5.018,1.912 6.931,-0c1.912,-1.913 1.912,-5.019 -0,-6.931l-6.799,-6.799Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.108,34.623c-2.705,0 -4.901,2.196 -4.901,4.901c-0,2.705 2.196,4.901 4.901,4.901l9.614,0c2.705,0 4.901,-2.196 4.901,-4.901c-0,-2.705 -2.196,-4.901 -4.901,-4.901l-9.614,0Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'dark'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_dark"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><circle cx="39.311" cy="39.524" r="15.734" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.212,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.901,2.196 -4.901,4.901c0,2.705 2.197,4.901 4.901,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.662,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.989,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.732,61.103c1.91,-1.91 1.91,-5.011 0,-6.921l-0.009,-0.01c-1.91,-1.91 -5.012,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.909,1.91 5.011,1.91 6.92,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.672,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.52,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l-0,-0.01c-0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.212,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.901,2.196 -4.901,4.901c0,2.704 2.197,4.9 4.901,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.73,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 -0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.098,34.623c-2.699,0 -4.891,2.192 -4.891,4.892l-0,0.019c-0,2.699 2.192,4.891 4.891,4.891c2.7,0 4.892,-2.192 4.892,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.892,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+
+    <template v-if="mode == 'darkest'">
+        <svg width="100%" height="100%" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="mode_darkest"><rect id="Bounds" x="0" y="-0" width="78.623" height="79.049" style="fill:none;"/><path d="M39.315,23.791c8.684,-0 15.734,7.05 15.734,15.733c0,8.684 -7.05,15.734 -15.734,15.734c-8.683,0 -15.733,-7.05 -15.733,-15.734c-0,-8.683 7.05,-15.733 15.733,-15.733Zm0,4.737c6.069,0 10.997,4.927 10.997,10.996c-0,6.069 -4.928,10.996 -10.997,10.996c-6.068,0 -10.996,-4.927 -10.996,-10.996c0,-6.069 4.928,-10.996 10.996,-10.996Z" style="fill:#fff;"/><g id="beams"><g id="beam"><path id="beam1" serif:id="beam" d="M44.216,14.515c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,0 -4.9,2.196 -4.9,4.901c-0,2.705 2.196,4.901 4.9,4.901c2.705,0 4.901,-2.196 4.901,-4.901Z" style="fill:#fff;"/></g><g id="beam2" serif:id="beam"><path id="beam3" serif:id="beam" d="M60.666,24.892c1.902,-1.902 1.902,-4.99 0,-6.892l-0.04,-0.039c-1.901,-1.902 -4.989,-1.902 -6.891,-0c-1.901,1.901 -1.901,4.989 0,6.891l0.04,0.04c1.902,1.901 4.99,1.901 6.891,-0Z" style="fill:#fff;"/></g><g id="beam4" serif:id="beam"><path id="beam5" serif:id="beam" d="M25.737,61.103c1.909,-1.91 1.909,-5.011 -0,-6.921l-0.01,-0.01c-1.91,-1.91 -5.011,-1.91 -6.921,-0c-1.91,1.91 -1.91,5.011 -0,6.921l0.01,0.01c1.91,1.91 5.011,1.91 6.921,-0Z" style="fill:#fff;"/></g><g id="beam6" serif:id="beam"><path id="beam7" serif:id="beam" d="M60.676,54.167c-1.907,-1.907 -5.004,-1.907 -6.911,0l-0.02,0.02c-1.907,1.907 -1.907,5.004 0,6.911c1.907,1.907 5.004,1.907 6.911,-0l0.02,-0.02c1.907,-1.907 1.907,-5.004 0,-6.911Z" style="fill:#fff;"/></g><g id="beam8" serif:id="beam"><path id="beam9" serif:id="beam" d="M14.524,34.623c-2.702,0 -4.896,2.194 -4.896,4.896l0,0.01c0,2.702 2.194,4.896 4.896,4.896c2.702,0 4.896,-2.194 4.896,-4.896l0,-0.01c0,-2.702 -2.194,-4.896 -4.896,-4.896Z" style="fill:#fff;"/></g><g id="beam10" serif:id="beam"><path id="beam11" serif:id="beam" d="M44.216,64.534c0,-2.705 -2.196,-4.901 -4.901,-4.901c-2.704,-0 -4.9,2.196 -4.9,4.901c-0,2.704 2.196,4.9 4.9,4.9c2.705,0 4.901,-2.196 4.901,-4.9Z" style="fill:#fff;"/></g><g id="beam12" serif:id="beam"><path id="beam13" serif:id="beam" d="M25.734,17.943c-1.911,-1.911 -5.015,-1.911 -6.926,0l-0.005,0.005c-1.911,1.911 -1.911,5.015 0,6.926c1.911,1.911 5.015,1.911 6.926,0l0.005,-0.005c1.911,-1.911 1.911,-5.014 0,-6.926Z" style="fill:#fff;"/></g><g id="beam14" serif:id="beam"><path id="beam15" serif:id="beam" d="M64.103,34.623c-2.7,0 -4.892,2.192 -4.892,4.892l-0,0.019c-0,2.699 2.192,4.891 4.892,4.891c2.699,0 4.891,-2.192 4.891,-4.891l0,-0.019c0,-2.7 -2.192,-4.892 -4.891,-4.892Z" style="fill:#fff;"/></g></g></g></svg>
+    </template>
+</a>
+
+<script>
+(function() {
+    const LOCAL_STORAGE_KEY = 'piccoloThemeMode'
+
+    var initialMode = localStorage.getItem(LOCAL_STORAGE_KEY)
+
+    if (initialMode) {
+        // Make sure the value in local storage is valid
+        if (['light', 'dark', 'darkest'].indexOf(initialMode) == -1) {
+            initialMode = 'light'
+            localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+        }
+    } else {
+        // Check if the client prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            initialMode = 'dark'
+        } else {
+            initialMode = 'light'
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEY, initialMode)
+    }
+
+    document.documentElement.dataset.mode = initialMode
+
+    PetiteVue.createApp({
+        'mode': initialMode,
+        handleClick() {
+            let currentMode = this.mode
+
+            if (currentMode == 'light') {
+                this.mode = 'dark'
+            } else if (currentMode == 'dark') {
+                this.mode = 'darkest'
+            } else if (currentMode == 'darkest') {
+                this.mode = 'light'
+            }
+
+            document.documentElement.dataset.mode = this.mode
+            localStorage.setItem(LOCAL_STORAGE_KEY, this.mode)
+
+            console.log(this.mode)
+        }
+    }).mount('#mode_toggle')
+})()
+</script>
+            <p class="mobile_search_link">
+                <a href="../search.html" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 64" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                        <path d="M14.873 40.009c-2.315-3.943-3.642-8.532-3.642-13.429C11.231 11.91 23.141 0 37.811 0s26.58 11.91 26.58 26.58-11.91 26.58-26.58 26.58a26.44 26.44 0 0 1-14.277-4.161L9.739 62.794a3.12 3.12 0 0 1-4.413 0L.913 58.382c-1.217-1.218-1.217-3.196 0-4.413l13.96-13.96zM37.811 8.054c10.225 0 18.526 8.301 18.526 18.526s-8.301 18.526-18.526 18.526-18.526-8.301-18.526-18.526S27.586 8.054 37.811 8.054z" fill="#fff" />
+                    </svg>
+                </a>
+            </p>
+        
+
+        <div class="searchbox_wrapper">
+            
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="installation-windows.html">Installation on Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation-linux.html">Installation on Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation-docker.html">Installation with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation-docker-compose.html">Installation with Docker Compose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation-kubernetes.html">Installation with Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation-aspire.html">Installation with Aspire</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Upgrading to the v7 security release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="admin-server.html">Server Administration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Managing Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">How IdentityServerNET Works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
+</ul>
+
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="upgrading-to-the-v7-security-release">
+<h1>Upgrading to the v7 security release<a class="headerlink" href="#upgrading-to-the-v7-security-release" title="Link to this heading">¶</a></h1>
+<p>This release fixes several security vulnerabilities; all installations should update. It explains what
+changes for an existing installation (versions up to and including <code class="docutils literal notranslate"><span class="pre">7.26.5001</span></code>) and how to tighten
+the configuration afterwards.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>The update works without configuration changes.</strong> As long as <code class="docutils literal notranslate"><span class="pre">IdentityServer:Security:Mode</span></code> is
+not set, the server runs in the <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> mode: settings that are missing fall back to values
+that keep existing installations working - also behind a reverse proxy or ingress controller.
+The admin page <strong>Security Check</strong> then shows which settings should be tightened.</p>
+</div>
+<section id="security-mode">
+<h2>Security mode<a class="headerlink" href="#security-mode" title="Link to this heading">¶</a></h2>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">"IdentityServer"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"Security"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Mode"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Strict"</span><span class="w">   </span><span class="c1">// Compatible (default) | Strict</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The mode only decides what happens when a setting is <strong>missing</strong>. Settings you configure explicitly
+always apply, in both modes.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 36.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Missing setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">Compatible</span></code> (default)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">Strict</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ForwardedHeaders:KnownProxies</span></code> / <code class="docutils literal notranslate"><span class="pre">KnownNetworks</span></code></p></td>
+<td><p>Forwarded headers are accepted from loopback <strong>and all private networks</strong> (<code class="docutils literal notranslate"><span class="pre">10.0.0.0/8</span></code>,
+<code class="docutils literal notranslate"><span class="pre">172.16.0.0/12</span></code>, <code class="docutils literal notranslate"><span class="pre">192.168.0.0/16</span></code>, <code class="docutils literal notranslate"><span class="pre">fc00::/7</span></code>)</p></td>
+<td><p>Forwarded headers are accepted from loopback only</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AllowedHosts</span></code></p></td>
+<td><p>Requests for other host names than the <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> host are <strong>reported, not rejected</strong></p></td>
+<td><p>Requests for unknown host names get <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IssuerUri</span></code></p></td>
+<td><p>The issuer is derived from the request, as in earlier versions</p></td>
+<td><p>The issuer is <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code></p></td>
+<td><p>Links in e-mails are built from the request</p></td>
+<td><p>The server does not start</p></td>
+</tr>
+</tbody>
+</table>
+<p>Independent of the mode, some changes affect clients, admins and custom views - see
+<a class="reference internal" href="#upgrade-behaviour"><span class="std std-ref">Behaviour changes in every mode</span></a>.</p>
+</section>
+<section id="recommended-steps-after-the-update">
+<h2>Recommended steps after the update<a class="headerlink" href="#recommended-steps-after-the-update" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Log in as system administrator and open <strong>Admin → Security Check</strong>. The start page of the admin
+area shows a summary as long as there are open points. The same findings are written to the log at
+startup.</p></li>
+<li><p>Work through the points below. Points marked as <em>observed</em> are based on real requests: let the
+server run for a while (with typical traffic, health probes and internal callers) before relying on
+them. With several instances or pods, each one shows its own observations.</p></li>
+<li><p>When all points are resolved, set <code class="docutils literal notranslate"><span class="pre">IdentityServer:Security:Mode</span></code> to <code class="docutils literal notranslate"><span class="pre">Strict</span></code>.</p></li>
+</ol>
+<section id="trusted-proxies-forwardedheaders">
+<span id="upgrade-hardening"></span><h3>Trusted proxies (<code class="docutils literal notranslate"><span class="pre">ForwardedHeaders</span></code>)<a class="headerlink" href="#trusted-proxies-forwardedheaders" title="Link to this heading">¶</a></h3>
+<p>Headers such as <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> decide which client IP address the server sees (rate limiting, bot
+detection) and which scheme and host it uses. They must only be accepted from your own proxies. In the
+<code class="docutils literal notranslate"><span class="pre">Compatible</span></code> mode every host in a private network is trusted - configure the network or addresses of
+your proxy as narrowly as possible:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Kubernetes: configmap.yaml - pod network of the ingress controller</span>
+<span class="nt">IDENTITYSERVER__FORWARDEDHEADERS__KNOWNNETWORKS</span><span class="p">:</span><span class="w"> </span><span class="s">"10.244.0.0/16"</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Docker Compose: .env - network of the proxy container</span>
+<span class="nv">IDENTITYSERVER__FORWARDEDHEADERS__KNOWNNETWORKS</span><span class="o">=</span><span class="m">172</span>.18.0.0/16
+</pre></div>
+</div>
+<p>Single proxy addresses go into <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__FORWARDEDHEADERS__KNOWNPROXIES</span></code>. The IP addresses of
+the ingress pods can be found with <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">get</span> <span class="pre">pods</span> <span class="pre">-n</span> <span class="pre">&lt;ingress-namespace&gt;</span> <span class="pre">-o</span> <span class="pre">wide</span></code>, the Docker
+network with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">network</span> <span class="pre">inspect</span> <span class="pre">&lt;network&gt;</span></code>.</p>
+<p>The Security Check reports requests with forwarded headers from addresses that are <strong>not</strong> trusted
+(the headers are ignored for them) - if that is your proxy, add its address. Without trusted proxy,
+all clients share the proxy’s IP address (one rate limit for everybody) and the server sees <code class="docutils literal notranslate"><span class="pre">http</span></code>
+instead of <code class="docutils literal notranslate"><span class="pre">https</span></code>.</p>
+<p>All options are described in <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> (section <em>Reverse proxy, forwarded headers and host
+filtering</em>).</p>
+</section>
+<section id="host-filtering-allowedhosts">
+<h3>Host filtering (<code class="docutils literal notranslate"><span class="pre">AllowedHosts</span></code>)<a class="headerlink" href="#host-filtering-allowedhosts" title="Link to this heading">¶</a></h3>
+<p>Links in e-mails, the issuer and the addresses in the discovery document must always point to your
+public address. Host filtering rejects requests for unknown host names. In the <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> mode it
+only reports them: the Security Check lists the host names it has seen. Add the legitimate ones -
+typically internal service names other containers use:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">IDENTITYSERVER__ALLOWEDHOSTS</span><span class="p">:</span><span class="w"> </span><span class="s">"identityserver,identityserver.&lt;namespace&gt;.svc.cluster.local"</span>
+</pre></div>
+</div>
+<p>As soon as <code class="docutils literal notranslate"><span class="pre">AllowedHosts</span></code> is set (or the mode is <code class="docutils literal notranslate"><span class="pre">Strict</span></code>), requests for other hosts get
+<code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code>. <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> and <code class="docutils literal notranslate"><span class="pre">localhost</span></code> are always allowed.</p>
+<p>Health probes and monitoring that call the server by IP address must then send a known host:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">livenessProbe</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">httpGet</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/.well-known/openid-configuration</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span>
+<span class="w">    </span><span class="nt">httpHeaders</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Host</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost</span>
+</pre></div>
+</div>
+</section>
+<section id="issuer-issueruri">
+<h3>Issuer (<code class="docutils literal notranslate"><span class="pre">IssuerUri</span></code>)<a class="headerlink" href="#issuer-issueruri" title="Link to this heading">¶</a></h3>
+<p>Clients check that the <code class="docutils literal notranslate"><span class="pre">iss</span></code> of every token matches the issuer they expect. In the <code class="docutils literal notranslate"><span class="pre">Compatible</span></code>
+mode the issuer is still derived from the request host, which a caller can influence. The Security
+Check shows the issuer derived from real requests and warns when it differs from the value
+<code class="docutils literal notranslate"><span class="pre">Strict</span></code> would use (<code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> without trailing slash). Pin the value your clients expect:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">IDENTITYSERVER__ISSUERURI</span><span class="p">:</span><span class="w"> </span><span class="s">"https://auth.example.com"</span>
+</pre></div>
+</div>
+</section>
+<section id="publicorigin">
+<h3><code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code><a class="headerlink" href="#publicorigin" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__PUBLICORIGIN</span></code> is the basis for links in e-mails, host filtering and the issuer. It
+must contain exactly the URL your users and clients use (with path, if the server runs under a path).</p>
+</section>
+<section id="production-mode-and-seeding">
+<h3>Production mode and seeding<a class="headerlink" href="#production-mode-and-seeding" title="Link to this heading">¶</a></h3>
+<p>Older templates set <code class="docutils literal notranslate"><span class="pre">ASPNETCORE_ENVIRONMENT=Development</span></code>. <code class="docutils literal notranslate"><span class="pre">Development</span></code> is meant for local
+development only (detailed error pages, logging of personal data, no HSTS). Switch to <code class="docutils literal notranslate"><span class="pre">Production</span></code>.
+Seeding has its own switch - an existing installation usually does not need it:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">ASPNETCORE_ENVIRONMENT</span><span class="p">:</span><span class="w"> </span><span class="s">"Production"</span>
+<span class="c1"># only if seeding should still run:</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__ENABLED</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> (section <em>Migrations</em>).</p>
+</section>
+<section id="obsolete-settings">
+<h3>Obsolete settings<a class="headerlink" href="#obsolete-settings" title="Link to this heading">¶</a></h3>
+<p>These keys from older templates have no effect and can be removed:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">IDENTITYSERVER__CONFIGURE__USEHTTPSREDIRECTION</span><span class="p">:</span><span class="w"> </span><span class="s">"false"</span><span class="w">         </span><span class="c1"># correct: IDENTITYSERVER__USEHTTPSREDIRECTION</span>
+<span class="nt">IDENTITYSERVER__CONFIGURE__ADDXFORWARDEDPROTOMIDDLEWARE</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span><span class="w"> </span><span class="c1"># obsolete, use KNOWNNETWORKS</span>
+<span class="nt">IDENTITYSERVER__ADDXFORWARDEDPROTOMIDDLEWARE</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span><span class="w">            </span><span class="c1"># obsolete, logs a warning</span>
+</pre></div>
+</div>
+</section>
+<section id="signing-certificate">
+<h3>Signing certificate<a class="headerlink" href="#signing-certificate" title="Link to this heading">¶</a></h3>
+<p><strong>Renew the signing certificate</strong> after the update. Tokens issued by older versions stay valid until
+they expire; a new certificate invalidates them. Side effect: all existing sessions and tokens expire
+once. The Security Check points this out while the certificate is older than the security release.</p>
+</section>
+</section>
+<section id="behaviour-changes-in-every-mode">
+<span id="upgrade-behaviour"></span><h2>Behaviour changes in every mode<a class="headerlink" href="#behaviour-changes-in-every-mode" title="Link to this heading">¶</a></h2>
+<p><strong>Clients and APIs</strong></p>
+<ul class="simple">
+<li><p><strong>Signing API</strong> (<code class="docutils literal notranslate"><span class="pre">/api/signing</span></code>): clients need the scope <code class="docutils literal notranslate"><span class="pre">signing-api</span></code>. Claims such as <code class="docutils literal notranslate"><span class="pre">sub</span></code>,
+<code class="docutils literal notranslate"><span class="pre">aud</span></code>, <code class="docutils literal notranslate"><span class="pre">scope</span></code> or <code class="docutils literal notranslate"><span class="pre">role</span></code> are rejected, the lifetime is limited to 24 h
+(<code class="docutils literal notranslate"><span class="pre">IdentityServer:Signing:MaxLifetimeSeconds</span></code>), and signed payload tokens have the JWT type
+<code class="docutils literal notranslate"><span class="pre">custom+jwt</span></code> instead of <code class="docutils literal notranslate"><span class="pre">at+jwt</span></code>. Interactive calls require the role
+<code class="docutils literal notranslate"><span class="pre">identityserver-signing-administrator</span></code>. See <a class="reference internal" href="../accessories/signing.html"><span class="doc">Payload Signing</span></a>.</p></li>
+<li><p><strong>Secrets Vault API</strong> and <strong>Signing API</strong> only accept genuine access tokens (<code class="docutils literal notranslate"><span class="pre">typ=at+jwt</span></code> with a
+<code class="docutils literal notranslate"><span class="pre">client_id</span></code> claim).</p></li>
+<li><p><strong>Locked users</strong> and users who must change their password get no more tokens.</p></li>
+</ul>
+<p><strong>Users</strong></p>
+<ul class="simple">
+<li><p><strong>Registration</strong> no longer reveals whether an address already exists. Instead of an error message,
+the owner of the address receives an e-mail (new template <code class="docutils literal notranslate"><span class="pre">account-exists.html</span></code>). Users of an
+external login now always receive the confirmation e-mail.</p></li>
+<li><p>Registration, external-login confirmation and <em>forgot password</em> are limited to 10 submissions per IP
+address in 10 minutes (<code class="docutils literal notranslate"><span class="pre">IdentityServer:RateLimiting:AccountMail</span></code>).</p></li>
+</ul>
+<p><strong>Admins</strong></p>
+<ul class="simple">
+<li><p><strong>Data transfer:</strong> each area (users, roles, clients, resources) requires the corresponding admin role.
+Exports contain no credentials (password hashes, 2FA data) unless the system admin explicitly
+includes them.</p></li>
+<li><p>SVG logos and backgrounds are delivered with a Content Security Policy that blocks scripts.</p></li>
+</ul>
+<p><strong>Custom views and extensions</strong></p>
+<ul class="simple">
+<li><p>Inline JavaScript (<code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> blocks, <code class="docutils literal notranslate"><span class="pre">onclick=&quot;...&quot;</span></code>) is blocked by the browser. If custom views
+cannot be changed right away, <code class="docutils literal notranslate"><span class="pre">IdentityServer:Security:AllowInlineScripts:</span> <span class="pre">true</span></code> allows it again
+(reported by the Security Check). See <a class="reference internal" href="../internals/security-headers.html"><span class="doc">Security Headers and Content Security Policy</span></a>.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
+<p>Most of these symptoms only occur in the <code class="docutils literal notranslate"><span class="pre">Strict</span></code> mode or after setting <code class="docutils literal notranslate"><span class="pre">KnownNetworks</span></code> /
+<code class="docutils literal notranslate"><span class="pre">AllowedHosts</span></code>. To get a broken installation running again quickly, set
+<code class="docutils literal notranslate"><span class="pre">IdentityServer:Security:Mode</span></code> to <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> and check the Security Check page.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause and fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">429</span> <span class="pre">Too</span> <span class="pre">Many</span> <span class="pre">Requests</span></code> for many users at once</p></td>
+<td><p>The proxy is not trusted, all requests share its IP address. Set <code class="docutils literal notranslate"><span class="pre">KNOWNNETWORKS</span></code>/<code class="docutils literal notranslate"><span class="pre">KNOWNPROXIES</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Discovery document contains <code class="docutils literal notranslate"><span class="pre">http://</span></code> addresses</p></td>
+<td><p>Same cause: <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code> of the proxy is ignored. Set <code class="docutils literal notranslate"><span class="pre">KNOWNNETWORKS</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code> (empty page)</p></td>
+<td><p>Host filtering: the request host is neither <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> nor in <code class="docutils literal notranslate"><span class="pre">ALLOWEDHOSTS</span></code>. Add the host
+or send a matching <code class="docutils literal notranslate"><span class="pre">Host</span></code> header (probes).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pods restart continuously</p></td>
+<td><p>Health probes without <code class="docutils literal notranslate"><span class="pre">Host</span></code> header (see <em>Host filtering</em>).</p></td>
+</tr>
+<tr class="row-even"><td><p>Clients report <em>invalid issuer</em></p></td>
+<td><p>Issuer differs from before. Set <code class="docutils literal notranslate"><span class="pre">ISSUERURI</span></code> to the previous value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Server does not start: <em>Strict requires IdentityServer:PublicOrigin</em></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">PUBLICORIGIN</span></code> or use the <code class="docutils literal notranslate"><span class="pre">Compatible</span></code> mode.</p></td>
+</tr>
+<tr class="row-even"><td><p>Signing API returns <code class="docutils literal notranslate"><span class="pre">403</span></code></p></td>
+<td><p>Client lacks the scope <code class="docutils literal notranslate"><span class="pre">signing-api</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Buttons or scripts in custom views do nothing, CSP errors in the browser console</p></td>
+<td><p>Inline JavaScript is blocked. Move it into <code class="docutils literal notranslate"><span class="pre">.js</span></code> files or set <code class="docutils literal notranslate"><span class="pre">ALLOWINLINESCRIPTS</span></code> temporarily.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+    
+        <div id="show_right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">&lt;</span><span>Page contents</span></a></p>
+        </div>
+
+        <div id="right_sidebar">
+            <p><a class="toggle_right_sidebar" href="#"><span class="icon">&gt;</span><span>Page contents:</span></a></p>
+            <div class="page_toc">
+                <ul>
+<li><a class="reference internal" href="#">Upgrading to the v7 security release</a><ul>
+<li><a class="reference internal" href="#security-mode">Security mode</a></li>
+<li><a class="reference internal" href="#recommended-steps-after-the-update">Recommended steps after the update</a><ul>
+<li><a class="reference internal" href="#trusted-proxies-forwardedheaders">Trusted proxies (<code class="docutils literal notranslate"><span class="pre">ForwardedHeaders</span></code>)</a></li>
+<li><a class="reference internal" href="#host-filtering-allowedhosts">Host filtering (<code class="docutils literal notranslate"><span class="pre">AllowedHosts</span></code>)</a></li>
+<li><a class="reference internal" href="#issuer-issueruri">Issuer (<code class="docutils literal notranslate"><span class="pre">IssuerUri</span></code>)</a></li>
+<li><a class="reference internal" href="#publicorigin"><code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code></a></li>
+<li><a class="reference internal" href="#production-mode-and-seeding">Production mode and seeding</a></li>
+<li><a class="reference internal" href="#obsolete-settings">Obsolete settings</a></li>
+<li><a class="reference internal" href="#signing-certificate">Signing certificate</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#behaviour-changes-in-every-mode">Behaviour changes in every mode</a></li>
+<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+        </div>
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="button_nav_wrapper">
+        <div class="button_nav">
+            <div class="left">
+                
+                <a href="configuration.html">
+                    <span class="icon">&lt;</span><span>Configuration</span></a>
+                
+            </div>
+
+            <div class="right">
+                
+                    <a href="login-as-admin.html"><span>Log in as Administrator</span><span class="icon">&gt;</span></a>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Jürgen Gstaltmaier.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    </div>
+
+<p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
+  </body>
+</html>

@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Installation with Kubernetes &#8212; IdentityserverNET 7.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=efe5be6f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -102,7 +102,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,14 +110,14 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
@@ -128,12 +128,15 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Installation with Kubernetes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation-aspire.html">Installation with Aspire</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html">Upgrading to the v7 security release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin-server.html">Server Administration</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Managing Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">How IdentityServerNET Works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
 </ul>
 
@@ -149,7 +152,24 @@
   <section id="installation-with-kubernetes">
 <h1>Installation with Kubernetes<a class="headerlink" href="#installation-with-kubernetes" title="Link to this heading">¶</a></h1>
 <p>The Kubernetes manifests are located in the repository under
-<a class="reference external" href="https://github.com/jugstalt/identityserver.net/tree/master/dist/kubernetes">dist/kubernetes/</a>.</p>
+<a class="reference external" href="https://github.com/jugstalt/IdentityServerNET/tree/main/dist/kubernetes">dist/kubernetes/</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Before exposing the server:</strong></p>
+<ul class="simple">
+<li><p>The templates run with <code class="docutils literal notranslate"><span class="pre">ASPNETCORE_ENVIRONMENT=Production</span></code> and switch seeding on
+explicitly with <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ENABLED=true</span></code>. <strong>Do not switch to
+``Development``</strong> on a reachable server: Development mode shows detailed exception
+pages (stack traces), logs personally identifiable information (<code class="docutils literal notranslate"><span class="pre">ShowPII</span></code>) and
+sends no HSTS header. The server logs a warning when it runs in Development with a
+non-local <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code>.</p></li>
+<li><p>Do not keep any placeholder value (<code class="docutils literal notranslate"><span class="pre">CHANGE-ME</span></code>, <code class="docutils literal notranslate"><span class="pre">Change-This-Password!</span></code>).
+Replace every password and secret with a long, random value.</p></li>
+<li><p>Leave <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span></code> unset to have a random admin
+password generated and printed once to the log. This one-time password must be
+changed at the first login. <code class="docutils literal notranslate"><span class="pre">CHANGE-ME</span></code> is ignored (treated as not set).</p></li>
+</ul>
+</div>
 <section id="files-overview">
 <h2>Files overview<a class="headerlink" href="#files-overview" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
@@ -219,20 +239,21 @@ values can be written as plain text — Kubernetes base64-encodes them automatic
 <span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Opaque</span>
 <span class="nt">stringData</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">IDENTITYSERVER__SIGNINGCREDENTIAL__CERTPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Change-This-Password!&quot;</span>
-<span class="w">  </span><span class="nt">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Admin1234!&quot;</span>
+<span class="w">  </span><span class="nt">IDENTITYSERVER__SIGNINGCREDENTIAL__CERTPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"Change-This-Password!"</span>
+<span class="w">  </span><span class="c1"># optional – if unset, a random password is generated and logged once:</span>
+<span class="w">  </span><span class="c1"># IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD: "CHANGE-ME"</span>
 
 <span class="w">  </span><span class="c1"># Database — uncomment exactly one:</span>
-<span class="w">  </span><span class="c1"># IDENTITYSERVER__CONNECTIONSTRINGS__SQLSERVER: &quot;Server=db;...&quot;</span>
-<span class="w">  </span><span class="c1"># IDENTITYSERVER__CONNECTIONSTRINGS__POSTGRES: &quot;Host=db;...&quot;</span>
-<span class="w">  </span><span class="c1"># IDENTITYSERVER__CONNECTIONSTRINGS__MONGODB: &quot;mongodb://mongo:27017&quot;</span>
+<span class="w">  </span><span class="c1"># IDENTITYSERVER__CONNECTIONSTRINGS__SQLSERVER: "Server=db;..."</span>
+<span class="w">  </span><span class="c1"># IDENTITYSERVER__CONNECTIONSTRINGS__POSTGRES: "Host=db;..."</span>
+<span class="w">  </span><span class="c1"># IDENTITYSERVER__CONNECTIONSTRINGS__MONGODB: "mongodb://mongo:27017"</span>
 
 <span class="w">  </span><span class="c1"># Mail sender — uncomment the one you use:</span>
-<span class="w">  </span><span class="c1"># IDENTITYSERVER__MAIL__SMTP__PASSWORD: &quot;smtp-password&quot;</span>
-<span class="w">  </span><span class="c1"># IDENTITYSERVER__MAIL__SENDGRID__APIKEY: &quot;SG.xxxxxxxxxxxx&quot;</span>
+<span class="w">  </span><span class="c1"># IDENTITYSERVER__MAIL__SMTP__PASSWORD: "smtp-password"</span>
+<span class="w">  </span><span class="c1"># IDENTITYSERVER__MAIL__SENDGRID__APIKEY: "SG.xxxxxxxxxxxx"</span>
 
 <span class="w">  </span><span class="c1"># External identity provider:</span>
-<span class="w">  </span><span class="c1"># IDENTITYSERVER__EXTERNAL__MICROSOFTIDENTITYWEB__CLIENTSECRET: &quot;...&quot;</span>
+<span class="w">  </span><span class="c1"># IDENTITYSERVER__EXTERNAL__MICROSOFTIDENTITYWEB__CLIENTSECRET: "..."</span>
 </pre></div>
 </div>
 <div class="admonition warning">
@@ -249,18 +270,23 @@ separator for hierarchical ASP.NET Core configuration values — identical to th
 <a class="reference internal" href="installation-docker-compose.html"><span class="doc">Docker Compose installation</span></a>.</p>
 <p>The most important values to adjust before the first deploy:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Public-facing URL — must match what clients use to reach the server</span>
-<span class="nt">IDENTITYSERVER__PUBLICORIGIN</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://auth.example.com&quot;</span>
+<span class="nt">IDENTITYSERVER__PUBLICORIGIN</span><span class="p">:</span><span class="w"> </span><span class="s">"https://auth.example.com"</span>
 
-<span class="nt">IDENTITYSERVER__APPLICATIONTITLE</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IdentityServer.NET&quot;</span>
+<span class="nt">IDENTITYSERVER__APPLICATIONTITLE</span><span class="p">:</span><span class="w"> </span><span class="s">"IdentityServer.NET"</span>
 
 <span class="c1"># LiteDB (default) — path inside the PVC mounted at /home/app</span>
-<span class="nt">IDENTITYSERVER__CONNECTIONSTRINGS__LITEDB</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/home/app/identityserver-net/is_identityserver-net.db&quot;</span>
+<span class="nt">IDENTITYSERVER__CONNECTIONSTRINGS__LITEDB</span><span class="p">:</span><span class="w"> </span><span class="s">"/home/app/identityserver-net/is_identityserver-net.db"</span>
 
 <span class="c1"># Behind an ingress controller that terminates TLS:</span>
-<span class="nt">IDENTITYSERVER__CONFIGURE__USEHTTPSREDIRECTION</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;false&quot;</span>
-<span class="nt">IDENTITYSERVER__CONFIGURE__ADDXFORWARDEDPROTOMIDDLEWARE</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;true&quot;</span>
+<span class="nt">IDENTITYSERVER__USEHTTPSREDIRECTION</span><span class="p">:</span><span class="w"> </span><span class="s">"false"</span>
+<span class="c1"># Pod network of the ingress controller - forwarded headers are only accepted from it.</span>
+<span class="c1"># Narrow it to your cluster's pod CIDR.</span>
+<span class="nt">IDENTITYSERVER__FORWARDEDHEADERS__KNOWNNETWORKS</span><span class="p">:</span><span class="w"> </span><span class="s">"10.0.0.0/8"</span>
 </pre></div>
 </div>
+<p>Requests whose host is not the <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> host (or <code class="docutils literal notranslate"><span class="pre">localhost</span></code>) are rejected with <code class="docutils literal notranslate"><span class="pre">400</span></code>. Add internal
+service names that other pods use to call the server to <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__ALLOWEDHOSTS</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">identityserver</span></code>).
+See <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> (reverse proxy section).</p>
 <p>Full list of available configuration variables: see <code class="docutils literal notranslate"><span class="pre">configmap.yaml</span></code> in the repository.</p>
 </section>
 <section id="persistentvolumeclaim-pvc-yaml">
@@ -307,6 +333,9 @@ is fully initialized:</p>
 <span class="w">  </span><span class="nt">httpGet</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/.well-known/openid-configuration</span>
 <span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span>
+<span class="w">    </span><span class="nt">httpHeaders</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Host</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost</span>
 <span class="w">  </span><span class="nt">initialDelaySeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15</span>
 <span class="w">  </span><span class="nt">periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
 
@@ -314,6 +343,9 @@ is fully initialized:</p>
 <span class="w">  </span><span class="nt">httpGet</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/.well-known/openid-configuration</span>
 <span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span>
+<span class="w">    </span><span class="nt">httpHeaders</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Host</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">localhost</span>
 <span class="w">  </span><span class="nt">initialDelaySeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 <span class="w">  </span><span class="nt">periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 </pre></div>
@@ -359,7 +391,7 @@ your domain:</p>
 <p>Uncomment the <code class="docutils literal notranslate"><span class="pre">tls</span></code> block and the cert-manager annotation:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">annotations</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">cert-manager.io/cluster-issuer</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;letsencrypt-prod&quot;</span>
+<span class="w">    </span><span class="nt">cert-manager.io/cluster-issuer</span><span class="p">:</span><span class="w"> </span><span class="s">"letsencrypt-prod"</span>
 <span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">hosts</span><span class="p">:</span>
@@ -368,7 +400,7 @@ your domain:</p>
 </pre></div>
 </div>
 <p>Then update <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__PUBLICORIGIN</span></code> in <code class="docutils literal notranslate"><span class="pre">configmap.yaml</span></code>:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">IDENTITYSERVER__PUBLICORIGIN</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://auth.example.com&quot;</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">IDENTITYSERVER__PUBLICORIGIN</span><span class="p">:</span><span class="w"> </span><span class="s">"https://auth.example.com"</span>
 </pre></div>
 </div>
 <p>And apply the updated ConfigMap, followed by a rollout restart:</p>
@@ -382,56 +414,57 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 <h2>Migrations (Seeding)<a class="headerlink" href="#migrations-seeding" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Migrations only run when <code class="docutils literal notranslate"><span class="pre">ASPNETCORE_ENVIRONMENT=Development</span></code> is set.
-They create missing entries on first start and never overwrite existing data.
-The variable can be removed after the first successful start — or left in place,
-since subsequent runs will not modify anything that already exists.</p>
+<p>Seeding runs when <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ENABLED=true</span></code> is set — in any
+environment, Production included. If the flag is not set, seeding only runs in
+<code class="docutils literal notranslate"><span class="pre">Development</span></code> (previous behavior); <code class="docutils literal notranslate"><span class="pre">false</span></code> switches it off everywhere.
+Seeding creates missing entries on start and never overwrites existing data.</p>
 </div>
 <p>Seeding is configured in <code class="docutils literal notranslate"><span class="pre">configmap.yaml</span></code>. All migration values are non-sensitive
 except passwords and secrets, which belong in <code class="docutils literal notranslate"><span class="pre">secret.yaml</span></code>.</p>
 <p>Example — full seed for a typical setup:</p>
 <p><em>configmap.yaml</em></p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">ASPNETCORE_ENVIRONMENT</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Development&quot;</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">ASPNETCORE_ENVIRONMENT</span><span class="p">:</span><span class="w"> </span><span class="s">"Production"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__ENABLED</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
 
 <span class="c1"># Identity Resources</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__IDENTITYRESOURCES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openid&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__IDENTITYRESOURCES__1__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;profile&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__IDENTITYRESOURCES__2__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;role&quot;</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__IDENTITYRESOURCES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"openid"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__IDENTITYRESOURCES__1__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"profile"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__IDENTITYRESOURCES__2__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"role"</span>
 
 <span class="c1"># API Resource</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-api&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__SCOPES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;read&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__SCOPES__1__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;write&quot;</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"my-api"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__SCOPES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"read"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__SCOPES__1__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"write"</span>
 
 <span class="c1"># Roles</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__ROLES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;admin&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__ROLES__1__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user&quot;</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__ROLES__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"admin"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__ROLES__1__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"user"</span>
 
 <span class="c1"># Additional user (password in secret.yaml)</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__USERS__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;alice@example.com&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__USERS__0__ROLES__0</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;admin&quot;</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__USERS__0__NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"alice@example.com"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__USERS__0__ROLES__0</span><span class="p">:</span><span class="w"> </span><span class="s">"admin"</span>
 
 <span class="c1"># Web Application Client</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTTYPE</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;WebApplication&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTID</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-webapp&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTURL</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://myapp.example.com&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__0</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openid&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__1</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;profile&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__2</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;role&quot;</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTTYPE</span><span class="p">:</span><span class="w"> </span><span class="s">"WebApplication"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTID</span><span class="p">:</span><span class="w"> </span><span class="s">"my-webapp"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTURL</span><span class="p">:</span><span class="w"> </span><span class="s">"https://myapp.example.com"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__0</span><span class="p">:</span><span class="w"> </span><span class="s">"openid"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__1</span><span class="p">:</span><span class="w"> </span><span class="s">"profile"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__2</span><span class="p">:</span><span class="w"> </span><span class="s">"role"</span>
 
 <span class="c1"># API Client (Client Credentials)</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTTYPE</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ApiClient&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTID</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-service&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__SCOPES__0</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-api&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__SCOPES__1</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;my-api.read&quot;</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTTYPE</span><span class="p">:</span><span class="w"> </span><span class="s">"ApiClient"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTID</span><span class="p">:</span><span class="w"> </span><span class="s">"my-service"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__SCOPES__0</span><span class="p">:</span><span class="w"> </span><span class="s">"my-api"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__SCOPES__1</span><span class="p">:</span><span class="w"> </span><span class="s">"my-api.read"</span>
 </pre></div>
 </div>
 <p><em>secret.yaml</em></p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Admin1234!&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__APISECRET</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;apisecret&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__USERS__0__PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Alice1234!&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTSECRET</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;secret&quot;</span>
-<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTSECRET</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;secret&quot;</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"CHANGE-ME"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__APISECRET</span><span class="p">:</span><span class="w"> </span><span class="s">"CHANGE-ME"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__USERS__0__PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"CHANGE-ME"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTSECRET</span><span class="p">:</span><span class="w"> </span><span class="s">"CHANGE-ME"</span>
+<span class="nt">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTSECRET</span><span class="p">:</span><span class="w"> </span><span class="s">"CHANGE-ME"</span>
 </pre></div>
 </div>
 </section>
@@ -472,25 +505,31 @@ Add the following to <code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <p>Look for a block similar to:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>################# Setup ##################
-User admin@identityserver.net created
-Password: Admin1234!
-#########################################
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">################# Setup ##################</span>
+<span class="n">User</span> <span class="n">admin</span><span class="nd">@is</span><span class="o">.</span><span class="n">net</span> <span class="n">created</span>
+<span class="n">Password</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">random</span> <span class="mi">16</span><span class="o">-</span><span class="n">character</span> <span class="n">password</span><span class="o">&gt;</span>
+<span class="c1">#########################################</span>
 </pre></div>
 </div>
-<p>The default admin e-mail is <code class="docutils literal notranslate"><span class="pre">admin&#64;identityserver.net</span></code>.
-If <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span></code> was not set, a random 16-character
-password is generated and printed in the logs.</p>
+<p>The default admin e-mail is <code class="docutils literal notranslate"><span class="pre">admin&#64;is.net</span></code>.
+If <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span></code> was not set (recommended), a random
+16-character password is generated and printed in the logs. It is a one-time password: after the first login you are
+redirected to a page where it must be changed before anything else works.</p>
 </section>
 <section id="updating">
 <h2>Updating<a class="headerlink" href="#updating" title="Link to this heading">¶</a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Updating from version <code class="docutils literal notranslate"><span class="pre">7.26.5001</span></code> or older? Read <a class="reference internal" href="upgrade-security-release.html"><span class="doc">Upgrading to the v7 security release</span></a> first - it works without
+configuration changes; the admin page <em>Security Check</em> shows what should be tightened.</p>
+</div>
 <p>Pull the latest image and trigger a rolling restart:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment/identityserver
 kubectl<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/identityserver
 </pre></div>
 </div>
 <p>To pin a specific version, edit <code class="docutils literal notranslate"><span class="pre">image:</span></code> in <code class="docutils literal notranslate"><span class="pre">deployment.yaml</span></code>:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gstalt/identityserver-net:5.25.0000</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/jugstalt/identityserver-net:7.26.5002</span>
 </pre></div>
 </div>
 </section>
@@ -621,7 +660,7 @@ you are using.</p>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>

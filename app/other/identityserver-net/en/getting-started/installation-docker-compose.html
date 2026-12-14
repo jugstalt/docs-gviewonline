@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Installation with Docker Compose &#8212; IdentityserverNET 7.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=d7bb20b6" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic_mod.css?v=9b2032db" />
     <script src="../_static/documentation_options.js?v=efe5be6f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -102,7 +102,7 @@
 
         <div class="searchbox_wrapper">
             
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,14 +110,14 @@
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
     </nav>
 </div>
 
     
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
@@ -128,12 +128,15 @@
 <li class="toctree-l2"><a class="reference internal" href="installation-kubernetes.html">Installation with Kubernetes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation-aspire.html">Installation with Aspire</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade-security-release.html">Upgrading to the v7 security release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="login-as-admin.html">Log in as Administrator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin-server.html">Server Administration</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../clients/index.html">Managing Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../realms/index.html">Realms (Multi-Tenancy)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../accessories/index.html">Additional Admin Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../internals/index.html">How IdentityServerNET Works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../etc/index.html">Additional Topics</a></li>
 </ul>
 
@@ -152,15 +155,46 @@
 All settings are managed in a single <code class="docutils literal notranslate"><span class="pre">.env</span></code> file and can be copied directly into other
 projects.</p>
 <p>The required files are located in the repository under
-<a class="reference external" href="https://github.com/jugstalt/identityserver.net/tree/master/dist/docker-compose">dist/docker-compose/</a>.</p>
+<a class="reference external" href="https://github.com/jugstalt/IdentityServerNET/tree/main/deploy/docker">deploy/docker/</a>
+(<code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> and the template <code class="docutils literal notranslate"><span class="pre">.env.example</span></code>).</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Updating from version <code class="docutils literal notranslate"><span class="pre">7.26.5001</span></code> or older? Read <a class="reference internal" href="upgrade-security-release.html"><span class="doc">Upgrading to the v7 security release</span></a> first - it works without
+configuration changes; the admin page <em>Security Check</em> shows what should be tightened.</p>
+</div>
 <section id="quick-start">
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jugstalt/identityserver.net.git
-<span class="nb">cd</span><span class="w"> </span>identityserver.net/dist/docker-compose
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jugstalt/IdentityServerNET.git
+<span class="nb">cd</span><span class="w"> </span>IdentityServerNET/deploy/docker
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<span class="c1"># set IDENTITYSERVER__SIGNINGCREDENTIAL__CERTPASSWORD in .env (required), e.g. with</span>
+<span class="c1">#   openssl rand -base64 32</span>
 docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </pre></div>
 </div>
 <p>The application will then be available at <a class="reference external" href="http://localhost:8080">http://localhost:8080</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Before exposing the server:</strong></p>
+<ul class="simple">
+<li><p>The templates run with <code class="docutils literal notranslate"><span class="pre">ASPNETCORE_ENVIRONMENT=Production</span></code> and switch seeding on
+explicitly with <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ENABLED=true</span></code>. <strong>Do not switch to
+``Development``</strong> on a reachable server: Development mode shows detailed exception
+pages (stack traces), logs personally identifiable information (<code class="docutils literal notranslate"><span class="pre">ShowPII</span></code>) and
+sends no HSTS header. The server logs a warning when it runs in Development with a
+non-local <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code>.</p></li>
+<li><p>Do not keep any placeholder value (<code class="docutils literal notranslate"><span class="pre">CHANGE-ME</span></code>, <code class="docutils literal notranslate"><span class="pre">Change-This-Password!</span></code>).
+Replace every password and secret with a long, random value.</p></li>
+<li><p>Leave <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span></code> unset to have a random admin
+password generated and printed once to the log. This one-time password must be
+changed at the first login. <code class="docutils literal notranslate"><span class="pre">CHANGE-ME</span></code> is ignored (treated as not set).</p></li>
+</ul>
+</div>
+<p>On the first start the admin user <code class="docutils literal notranslate"><span class="pre">admin&#64;is.net</span></code> is created; its password
+is printed once to the container log:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>identityserver<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"created"</span>
+</pre></div>
+</div>
 </section>
 <section id="files">
 <h2>Files<a class="headerlink" href="#files" title="Link to this heading">¶</a></h2>
@@ -168,16 +202,20 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <h3><code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code><a class="headerlink" href="#docker-compose-yml" title="Link to this heading">¶</a></h3>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">identityserver</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gstalt/identityserver-net:latest</span>
-<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/jugstalt/identityserver-net:${IDENTITYSERVER_TAG:-latest}</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">identityserver-net</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;${HOST_PORT:-8080}:8080&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"${IDENTITYSERVER_PORT:-8080}:8080"</span>
 <span class="w">    </span><span class="nt">env_file</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.env</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">ASPNETCORE_URLS</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;http://*:8080&quot;</span>
+<span class="w">      </span><span class="nt">IDENTITYSERVER__SIGNINGCREDENTIAL__CERTPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${IDENTITYSERVER__SIGNINGCREDENTIAL__CERTPASSWORD:?set IDENTITYSERVER__SIGNINGCREDENTIAL__CERTPASSWORD in .env}</span>
+<span class="w">      </span><span class="nt">IDENTITYSERVER__PUBLICORIGIN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${IDENTITYSERVER__PUBLICORIGIN:-http://localhost:8080}</span>
+<span class="w">      </span><span class="nt">ASPNETCORE_ENVIRONMENT</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${ASPNETCORE_ENVIRONMENT:-Production}</span>
+<span class="w">      </span><span class="nt">IDENTITYSERVER__MIGRATIONS__ENABLED</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${IDENTITYSERVER__MIGRATIONS__ENABLED:-true}</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">identityserver-data:/home/app</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
 
 <span class="nt">volumes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">identityserver-data</span><span class="p">:</span>
@@ -205,7 +243,7 @@ hierarchical ASP.NET Core configuration values.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HOST_PORT</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER_PORT</span></code></p></td>
 <td><p>External port on the host (default: <code class="docutils literal notranslate"><span class="pre">8080</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__PUBLICORIGIN</span></code></p></td>
@@ -216,7 +254,7 @@ Must match the URL clients use to reach the server.</p></td>
 <td><p>Title shown in the browser tab and on the login page</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__SIGNINGCREDENTIAL__CERTPASSWORD</span></code></p></td>
-<td><p>Password for the auto-generated signing certificate. Change this!</p></td>
+<td><p><strong>Required.</strong> Password for the auto-generated signing certificate; a long random value (<code class="docutils literal notranslate"><span class="pre">openssl</span> <span class="pre">rand</span> <span class="pre">-base64</span> <span class="pre">32</span></code>). Keep it: changing it later makes the stored certificate unreadable.</p></td>
 </tr>
 </tbody>
 </table>
@@ -288,14 +326,16 @@ SQL Server, PostgreSQL, SQLite, and MongoDB are also available:</p>
 <h2>Migrations (Seeding)<a class="headerlink" href="#migrations-seeding" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Migrations only run when <code class="docutils literal notranslate"><span class="pre">ASPNETCORE_ENVIRONMENT=Development</span></code> is set.
-They create missing entries on first start and never overwrite existing data.
-After the first successful start, <code class="docutils literal notranslate"><span class="pre">ASPNETCORE_ENVIRONMENT</span></code> can be removed — or
-left in place, since subsequent runs will not modify anything that already exists.</p>
+<p>Seeding runs when <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__MIGRATIONS__ENABLED=true</span></code> is set — in any
+environment, Production included. If the flag is not set, seeding only runs in
+<code class="docutils literal notranslate"><span class="pre">Development</span></code> (previous behavior); <code class="docutils literal notranslate"><span class="pre">false</span></code> switches it off everywhere.
+Seeding creates missing entries on start and never overwrites existing data.</p>
 </div>
 <p>Migrations are defined as environment variables in the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ASPNETCORE_ENVIRONMENT</span><span class="o">=</span>Development
-<span class="nv">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span><span class="o">=</span>Admin1234!
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ASPNETCORE_ENVIRONMENT</span><span class="o">=</span>Production
+<span class="nv">IDENTITYSERVER__MIGRATIONS__ENABLED</span><span class="o">=</span><span class="nb">true</span>
+<span class="c1"># optional – if unset, a random password is generated and logged once</span>
+<span class="nv">IDENTITYSERVER__MIGRATIONS__ADMINPASSWORD</span><span class="o">=</span>CHANGE-ME
 
 <span class="c1"># Identity Resources</span>
 <span class="nv">IDENTITYSERVER__MIGRATIONS__IDENTITYRESOURCES__0__NAME</span><span class="o">=</span>openid
@@ -304,7 +344,7 @@ left in place, since subsequent runs will not modify anything that already exist
 
 <span class="c1"># API Resource with scopes</span>
 <span class="nv">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__NAME</span><span class="o">=</span>my-api
-<span class="nv">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__APISECRET</span><span class="o">=</span>apisecret
+<span class="nv">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__APISECRET</span><span class="o">=</span>CHANGE-ME
 <span class="nv">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__SCOPES__0__NAME</span><span class="o">=</span><span class="nb">read</span>
 <span class="nv">IDENTITYSERVER__MIGRATIONS__APIRESOURCES__0__SCOPES__1__NAME</span><span class="o">=</span>write
 
@@ -314,13 +354,13 @@ left in place, since subsequent runs will not modify anything that already exist
 
 <span class="c1"># Users</span>
 <span class="nv">IDENTITYSERVER__MIGRATIONS__USERS__0__NAME</span><span class="o">=</span>alice@example.com
-<span class="nv">IDENTITYSERVER__MIGRATIONS__USERS__0__PASSWORD</span><span class="o">=</span>Alice1234!
+<span class="nv">IDENTITYSERVER__MIGRATIONS__USERS__0__PASSWORD</span><span class="o">=</span>CHANGE-ME
 <span class="nv">IDENTITYSERVER__MIGRATIONS__USERS__0__ROLES__0</span><span class="o">=</span>admin
 
 <span class="c1"># Web Application Client (Authorization Code + PKCE)</span>
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTTYPE</span><span class="o">=</span>WebApplication
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTID</span><span class="o">=</span>my-webapp
-<span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTSECRET</span><span class="o">=</span>secret
+<span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTSECRET</span><span class="o">=</span>CHANGE-ME
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__CLIENTURL</span><span class="o">=</span>https://myapp.example.com
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__0</span><span class="o">=</span>openid
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__0__SCOPES__1</span><span class="o">=</span>profile
@@ -329,7 +369,7 @@ left in place, since subsequent runs will not modify anything that already exist
 <span class="c1"># API Client (Client Credentials)</span>
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTTYPE</span><span class="o">=</span>ApiClient
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTID</span><span class="o">=</span>my-service
-<span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTSECRET</span><span class="o">=</span>secret
+<span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__CLIENTSECRET</span><span class="o">=</span>CHANGE-ME
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__SCOPES__0</span><span class="o">=</span>my-api
 <span class="nv">IDENTITYSERVER__MIGRATIONS__CLIENTS__1__SCOPES__1</span><span class="o">=</span>my-api.read
 
@@ -347,10 +387,15 @@ left in place, since subsequent runs will not modify anything that already exist
 <p>When <em>IdentityServerNET</em> runs behind nginx, Traefik, or another TLS-terminating proxy,
 set the following variables:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">IDENTITYSERVER__PUBLICORIGIN</span><span class="o">=</span>https://auth.example.com
-<span class="nv">IDENTITYSERVER__CONFIGURE__USEHTTPSREDIRECTION</span><span class="o">=</span><span class="nb">false</span>
-<span class="nv">IDENTITYSERVER__CONFIGURE__ADDXFORWARDEDPROTOMIDDLEWARE</span><span class="o">=</span><span class="nb">true</span>
+<span class="nv">IDENTITYSERVER__USEHTTPSREDIRECTION</span><span class="o">=</span><span class="nb">false</span>
+<span class="c1"># Address/network the proxy reaches the container from (Docker networks: 172.16.0.0/12).</span>
+<span class="c1"># Forwarded headers (client IP, https, host) are only accepted from these addresses.</span>
+<span class="nv">IDENTITYSERVER__FORWARDEDHEADERS__KNOWNNETWORKS</span><span class="o">=</span><span class="m">172</span>.16.0.0/12
 </pre></div>
 </div>
+<p>Requests whose host is not the <code class="docutils literal notranslate"><span class="pre">PublicOrigin</span></code> host (or <code class="docutils literal notranslate"><span class="pre">localhost</span></code>) are rejected with <code class="docutils literal notranslate"><span class="pre">400</span></code>.
+If other containers call the server by its service name, add it: <code class="docutils literal notranslate"><span class="pre">IDENTITYSERVER__ALLOWEDHOSTS=identityserver</span></code>.
+See <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> (reverse proxy section) for details.</p>
 </section>
 </section>
 
@@ -410,7 +455,7 @@ set the following variables:</p>
 
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Jürgen Gstaltmaier.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
 
 <p id="theme_credit">Styled using the <a href="https://github.com/piccolo-orm/piccolo_theme">Piccolo Theme</a></p>
